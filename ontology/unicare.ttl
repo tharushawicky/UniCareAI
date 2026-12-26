@@ -1,0 +1,320 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix uni: <https://example.org/unicare#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uni:AdmissionRequirements a owl:NamedIndividual,
+        uni:AdmissionConcern ;
+    rdfs:label "AdmissionRequirements" ;
+    uni:hasKeyword "admission",
+        "entry requirements" .
+
+uni:CareerGuidance a owl:NamedIndividual,
+        uni:CounsellingConcern ;
+    rdfs:label "CareerGuidance" ;
+    uni:hasKeyword "career advice",
+        "career guidance" .
+
+uni:ExaminationFailure a owl:NamedIndividual,
+        uni:ExaminationConcern ;
+    rdfs:label "ExaminationFailure" ;
+    uni:hasKeyword "exam failure",
+        "fail a subject",
+        "fail an examination",
+        "failed a module" ;
+    uni:relatedTo uni:RepeatExamination .
+
+uni:ExaminationStress a owl:NamedIndividual,
+        uni:StressConcern ;
+    rdfs:label "ExaminationStress" ;
+    uni:hasKeyword "afraid of exams",
+        "exam anxiety",
+        "exam fear",
+        "exam pressure",
+        "exam stress",
+        "exam tension",
+        "examination stress",
+        "nervous about exams",
+        "overwhelmed by exams",
+        "scared of exams",
+        "stress about exam",
+        "stress about exams",
+        "stressed about exam",
+        "stressed about exams",
+        "worried about exams" ;
+    uni:hasResource uni:StressGuidance ;
+    uni:hasSearchTerm "exam preparation",
+        "revision strategies",
+        "stress management" ;
+    uni:relatedTo uni:TimeManagement .
+
+uni:FirstClassEligibility a owl:NamedIndividual,
+        uni:DegreeConcern ;
+    rdfs:label "FirstClassEligibility" ;
+    uni:hasKeyword "1st class",
+        "first class",
+        "first class degree",
+        "first class eligibility",
+        "first class honours",
+        "first-class",
+        "get a first" ;
+    uni:hasSearchTerm "award of a first class",
+        "final grade point average" ;
+    uni:relatedTo uni:DegreeClassification,
+        uni:GPACalculation .
+
+uni:Harassment a owl:NamedIndividual,
+        uni:SafetyConcern ;
+    rdfs:label "Harassment" ;
+    uni:hasKeyword "harassment",
+        "intimidation" ;
+    uni:requiresReferral uni:StudentSupportService .
+
+uni:UniCareOntology a owl:Ontology ;
+    rdfs:label "UniCare Student Support Ontology" .
+
+uni:UniversityAdjustment a owl:NamedIndividual,
+        uni:AdjustmentConcern ;
+    rdfs:label "UniversityAdjustment" ;
+    uni:hasKeyword "adjust to university",
+        "homesick",
+        "university adjustment" ;
+    uni:relatedTo uni:StudentCounselling .
+
+uni:UniversityPolicies a owl:NamedIndividual,
+        uni:PolicyConcern ;
+    rdfs:label "UniversityPolicies" ;
+    uni:hasKeyword "campus rules",
+        "important policies",
+        "kdu policies",
+        "kdu rules",
+        "policies of kdu",
+        "student policies",
+        "student rules",
+        "university policies",
+        "university regulations",
+        "university rules" ;
+    uni:hasSearchTerm "academic integrity",
+        "examination regulations",
+        "medical leave",
+        "prevention of ragging",
+        "student conduct",
+        "student disciplinary regulations",
+        "university exit policy" ;
+    uni:relatedTo uni:AcademicMisconduct,
+        uni:MedicalLeave,
+        uni:Ragging,
+        uni:RepeatExamination,
+        uni:UniversityExit .
+
+uni:hasFileName a owl:DatatypeProperty ;
+    rdfs:domain uni:GuidanceDocument ;
+    rdfs:range xsd:string .
+
+uni:hasKeyword a owl:DatatypeProperty ;
+    rdfs:domain uni:StudentConcern ;
+    rdfs:range xsd:string .
+
+uni:hasResource a owl:ObjectProperty ;
+    rdfs:domain uni:StudentConcern ;
+    rdfs:range uni:GuidanceDocument .
+
+uni:hasSearchTerm a owl:DatatypeProperty ;
+    rdfs:domain uni:StudentConcern ;
+    rdfs:range xsd:string .
+
+uni:relatedTo a owl:ObjectProperty ;
+    rdfs:domain uni:StudentConcern ;
+    rdfs:range uni:StudentConcern .
+
+uni:requiresReferral a owl:ObjectProperty ;
+    rdfs:domain uni:StudentConcern ;
+    rdfs:range uni:SupportService .
+
+uni:supportedBy a owl:ObjectProperty ;
+    rdfs:domain uni:StudentConcern ;
+    rdfs:range uni:GuidanceDocument .
+
+uni:AcademicIntegrityPolicy a owl:NamedIndividual,
+        uni:GuidanceDocument ;
+    rdfs:label "AcademicIntegrityPolicy" ;
+    uni:hasFileName "POLICY-ON-ACADEMIC-HONESTRY-INTEGRITY.pdf" .
+
+uni:AcademicMisconduct a owl:NamedIndividual,
+        uni:PolicyConcern ;
+    rdfs:label "AcademicMisconduct" ;
+    uni:hasKeyword "academic misconduct",
+        "cheating",
+        "plagiarism" ;
+    uni:supportedBy uni:AcademicIntegrityPolicy .
+
+uni:AdjustmentConcern a owl:Class ;
+    rdfs:subClassOf uni:WellbeingConcern .
+
+uni:AdmissionConcern a owl:Class ;
+    rdfs:subClassOf uni:UniversityConcern .
+
+uni:GradeRestriction a owl:NamedIndividual,
+        uni:GradingConcern ;
+    rdfs:label "GradeRestriction" ;
+    uni:hasKeyword "grade restriction",
+        "maximum grade" ;
+    uni:hasSearchTerm "grade limitations",
+        "maximum grade" .
+
+uni:MedicalLeave a owl:NamedIndividual,
+        uni:ExaminationConcern ;
+    rdfs:label "MedicalLeave" ;
+    uni:hasKeyword "medical certificate",
+        "medical leave",
+        "sick leave" ;
+    uni:hasSearchTerm "absence due to illness",
+        "medical certificate" ;
+    uni:supportedBy uni:MedicalLeavePolicy .
+
+uni:MedicalLeavePolicy a owl:NamedIndividual,
+        uni:GuidanceDocument ;
+    rdfs:label "MedicalLeavePolicy" ;
+    uni:hasFileName "By_Laws-SicknessandMedical_Leave.pdf" .
+
+uni:Ragging a owl:NamedIndividual,
+        uni:SafetyConcern ;
+    rdfs:label "Ragging" ;
+    uni:hasKeyword "bullying",
+        "ragging" ;
+    uni:requiresReferral uni:StudentSupportService ;
+    uni:supportedBy uni:RaggingPolicy .
+
+uni:RaggingPolicy a owl:NamedIndividual,
+        uni:GuidanceDocument ;
+    rdfs:label "RaggingPolicy" ;
+    uni:hasFileName "Policy-on-Prevention-of-Ragging-Bullying-Harassment-Discrimination.pdf" .
+
+uni:StressGuidance a owl:NamedIndividual,
+        uni:GuidanceDocument ;
+    rdfs:label "StressGuidance" ;
+    uni:hasFileName "Exam_Stress_Guidance_NHS.pdf" .
+
+uni:StudentCounselling a owl:NamedIndividual,
+        uni:CounsellingConcern ;
+    rdfs:label "StudentCounselling" ;
+    uni:hasKeyword "counseling",
+        "counselling",
+        "counsellor" ;
+    uni:requiresReferral uni:UniversityCounsellingService .
+
+uni:TimeManagement a owl:NamedIndividual,
+        uni:StressConcern ;
+    rdfs:label "TimeManagement" ;
+    uni:hasKeyword "study schedule",
+        "study timetable",
+        "time management" .
+
+uni:UniversityCounsellingService a owl:NamedIndividual,
+        uni:SupportService ;
+    rdfs:label "UniversityCounsellingService" .
+
+uni:UniversityExit a owl:NamedIndividual,
+        uni:PolicyConcern ;
+    rdfs:label "UniversityExit" ;
+    uni:hasKeyword "exit policy",
+        "leave university",
+        "withdraw" .
+
+uni:CounsellingConcern a owl:Class ;
+    rdfs:subClassOf uni:SupportConcern .
+
+uni:DegreeConcern a owl:Class ;
+    rdfs:subClassOf uni:AcademicConcern .
+
+uni:GPACalculation a owl:NamedIndividual,
+        uni:GradingConcern ;
+    rdfs:label "GPACalculation" ;
+    uni:hasKeyword "cgpa",
+        "fgpa",
+        "gpa",
+        "grade point average",
+        "sgpa" ;
+    uni:hasSearchTerm "credit weighted average",
+        "grade point average calculation",
+        "grade point value",
+        "semester grade point average" ;
+    uni:relatedTo uni:DegreeClassification ;
+    uni:supportedBy uni:AcademicRegulations .
+
+uni:GradingConcern a owl:Class ;
+    rdfs:subClassOf uni:AcademicConcern .
+
+uni:RepeatExamination a owl:NamedIndividual,
+        uni:ExaminationConcern ;
+    rdfs:label "RepeatExamination" ;
+    uni:hasKeyword "re-sit",
+        "repeat",
+        "repeat a subject",
+        "repeat attempt",
+        "repeat exam",
+        "repeat examination",
+        "repeat module",
+        "repeat subject",
+        "repeating",
+        "resit",
+        "retake",
+        "retake exam",
+        "second attempt" ;
+    uni:hasSearchTerm "maximum possible grade",
+        "re-sitting course units",
+        "repeat examination regulations" ;
+    uni:relatedTo uni:DegreeClassification,
+        uni:GPACalculation,
+        uni:GradeRestriction ;
+    uni:supportedBy uni:AcademicRegulations .
+
+uni:SafetyConcern a owl:Class ;
+    rdfs:subClassOf uni:SupportConcern .
+
+uni:StressConcern a owl:Class ;
+    rdfs:subClassOf uni:WellbeingConcern .
+
+uni:StudentSupportService a owl:NamedIndividual,
+        uni:SupportService ;
+    rdfs:label "StudentSupportService" .
+
+uni:SupportConcern a owl:Class ;
+    rdfs:subClassOf uni:StudentConcern .
+
+uni:UniversityConcern a owl:Class ;
+    rdfs:subClassOf uni:StudentConcern .
+
+uni:WellbeingConcern a owl:Class ;
+    rdfs:subClassOf uni:StudentConcern .
+
+uni:AcademicConcern a owl:Class ;
+    rdfs:subClassOf uni:StudentConcern .
+
+uni:AcademicRegulations a owl:NamedIndividual,
+        uni:GuidanceDocument ;
+    rdfs:label "AcademicRegulations" ;
+    uni:hasFileName "KDU_Degree_Regulations_2024.pdf.pdf" .
+
+uni:DegreeClassification a owl:NamedIndividual,
+        uni:DegreeConcern ;
+    rdfs:label "DegreeClassification" ;
+    uni:hasKeyword "degree class",
+        "degree classification",
+        "second class" ;
+    uni:hasSearchTerm "award of classes",
+        "degree classification requirements" ;
+    uni:supportedBy uni:AcademicRegulations .
+
+uni:ExaminationConcern a owl:Class ;
+    rdfs:subClassOf uni:AcademicConcern .
+
+uni:PolicyConcern a owl:Class ;
+    rdfs:subClassOf uni:UniversityConcern .
+
+uni:SupportService a owl:Class .
+
+uni:GuidanceDocument a owl:Class .
+
+uni:StudentConcern a owl:Class .
+

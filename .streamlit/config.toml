@@ -1,0 +1,46 @@
+[theme]
+base = "light"
+primaryColor = "#000074"
+backgroundColor = "#F4F7FC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0B1238"
+linkColor = "#1E73B6"
+borderColor = "#CBD8EC"
+codeBackgroundColor = "#EBF2FA"
+codeTextColor = "#000074"
+font = "sans serif"
+headingFont = "sans serif"
+codeFont = "monospace"
+baseFontSize = 15
+baseFontWeight = 400
+baseRadius = "12px"
+buttonRadius = "12px"
+showWidgetBorder = true
+showSidebarBorder = false
+paddingTop = "1.15rem"
+paddingBottom = "2rem"
+metricValueFontWeight = 700
+
+greenColor = "#1E73B6"
+blueColor = "#1E73B6"
+orangeColor = "#E77600"
+redColor = "#B91C1C"
+grayColor = "#5C8BBD"
+
+[theme.sidebar]
+backgroundColor = "#000074"
+secondaryBackgroundColor = "#0B1580"
+textColor = "#F8FAFC"
+linkColor = "#7AB5E8"
+borderColor = "#24359E"
+primaryColor = "#E77600"
+codeBackgroundColor = "#0A126B"
+codeTextColor = "#E3EDF7"
+paddingTop = "1rem"
+paddingBottom = "1rem"
+
+[server]
+address = "127.0.0.1"
+
+[browser]
+gatherUsageStats = false

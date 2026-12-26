@@ -1,0 +1,1129 @@
+/* ==========================================================================
+   UniCare AI — KDU Booklet-Inspired Futuristic Stylesheet
+   Colors sampled directly from the KDU Journal of Multidisciplinary Studies:
+     Deep KDU Navy:    #000074  (Midnight: #00004D | Indigo: #0B1580)
+     KDU Amber Orange: #E77600  (Deep: #C45E00     | Glow: #FF9E2C)
+     KDU Cerulean:     #1E73B6
+     KDU Steel Blue:   #5C8BBD
+     KDU Ice Blue:     #7A9FCC  (Soft wash: #EBF2FA)
+   Local/system fonts only. Zero external dependencies.
+   ========================================================================== */
+
+:root {
+    --kdu-navy: #000074;
+    --kdu-navy-dark: #00004D;
+    --kdu-navy-mid: #0B1580;
+    --kdu-orange: #E77600;
+    --kdu-orange-deep: #C45E00;
+    --kdu-orange-glow: #FF9E2C;
+    --kdu-blue: #1E73B6;
+    --kdu-steel: #5C8BBD;
+    --kdu-ice: #7A9FCC;
+    --kdu-bg: #F4F7FC;
+    --kdu-surface: #FFFFFF;
+    --kdu-surface-glass: rgba(255, 255, 255, 0.88);
+    --kdu-border: #CBD8EC;
+    --kdu-border-soft: #DCE6F5;
+    --kdu-text: #0B1238;
+    --kdu-muted: #4A5B78;
+    --kdu-shadow-sm: 0 2px 8px rgba(0, 0, 116, 0.06);
+    --kdu-shadow-md: 0 8px 24px rgba(0, 0, 116, 0.11);
+    --kdu-shadow-glow: 0 0 24px rgba(30, 115, 182, 0.18);
+    --ease-futuristic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Keyframes — Smooth, purposeful futuristic animations
+   ========================================================================== */
+
+@keyframes ucFadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ucOrbitSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ucOrbitSpinReverse {
+    from {
+        transform: rotate(360deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes ucArcFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(-4px, -3px, 0) scale(1.015);
+    }
+}
+
+@keyframes ucGlowPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(231, 118, 0, 0.25), var(--kdu-shadow-md);
+    }
+    50% {
+        box-shadow: 0 0 22px 2px rgba(231, 118, 0, 0.34), var(--kdu-shadow-md);
+    }
+}
+
+@keyframes ucDotPulse {
+    0%, 100% {
+        opacity: 0.75;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.28);
+    }
+}
+
+@keyframes ucPipeAccent {
+    0%, 100% {
+        border-top-color: var(--kdu-blue);
+    }
+    50% {
+        border-top-color: var(--kdu-orange);
+    }
+}
+
+/* Respect accessibility motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+/* ==========================================================================
+   Global canvas: subtle futuristic academic grid + ambient radial washes
+   ========================================================================== */
+
+.stApp {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    background-color: var(--kdu-bg);
+    background-image:
+        radial-gradient(ellipse 680px 420px at 92% 4%, rgba(30, 115, 182, 0.09), transparent 70%),
+        radial-gradient(ellipse 520px 360px at 4% 96%, rgba(231, 118, 0, 0.06), transparent 70%),
+        radial-gradient(rgba(0, 0, 116, 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+
+.block-container {
+    max-width: 980px;
+}
+
+header[data-testid="stHeader"] {
+    background-color: rgba(244, 247, 252, 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(203, 216, 236, 0.5);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--kdu-orange) !important;
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Sidebar — Deep KDU Navy booklet cover styling
+   ========================================================================== */
+
+section[data-testid="stSidebar"] {
+    background: linear-gradient(175deg, #000074 0%, #030A5E 68%, #00004D 100%) !important;
+    border-right: 2px solid rgba(231, 118, 0, 0.55) !important;
+    box-shadow: 4px 0 24px rgba(0, 0, 77, 0.18);
+}
+
+.uc-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 4px 12px 4px;
+    position: relative;
+}
+
+.uc-brand-mark {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 13px;
+    background: #FFFFFF;
+    border: 2px solid rgba(231, 118, 0, 0.85);
+    box-shadow: 0 0 16px rgba(231, 118, 0, 0.30), 0 4px 12px rgba(0, 0, 40, 0.35);
+    overflow: hidden;
+    transition: transform 0.25s var(--ease-futuristic), box-shadow 0.25s var(--ease-futuristic);
+}
+
+.uc-brand-mark:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 22px rgba(255, 158, 44, 0.45), 0 6px 14px rgba(0, 0, 40, 0.42);
+}
+
+.uc-brand-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.uc-brand-text {
+    line-height: 1.2;
+}
+
+.uc-brand-title {
+    color: #FFFFFF;
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    margin: 0;
+}
+
+.uc-brand-title-accent {
+    color: var(--kdu-orange-glow);
+}
+
+.uc-brand-subtitle {
+    color: #9CC0E6;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin: 2px 0 0 0;
+}
+
+.uc-sidebar-label {
+    color: #9CC0E6;
+    font-size: 0.70rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    margin: 14px 2px 6px 2px;
+}
+
+/* Vibrant KDU Amber-Orange New Chat button with sheen sweep */
+.st-key-new_chat_btn button {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #D96B00 0%, #B85400 100%) !important;
+    border: 1px solid #FF9E2C !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    min-height: 44px;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 14px rgba(231, 118, 0, 0.36);
+    transition: transform 0.18s var(--ease-futuristic), box-shadow 0.18s var(--ease-futuristic), filter 0.18s ease;
+}
+
+.st-key-new_chat_btn button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.24) 50%, transparent 75%);
+    transform: translateX(-110%);
+    transition: transform 0.55s var(--ease-futuristic);
+}
+
+.st-key-new_chat_btn button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(231, 118, 0, 0.50);
+    filter: brightness(1.06);
+}
+
+.st-key-new_chat_btn button:hover::after {
+    transform: translateX(110%);
+}
+
+/* Sidebar navigation buttons */
+div[class*="st-key-nav_"] button {
+    justify-content: flex-start !important;
+    border-radius: 10px !important;
+    padding: 0.48rem 0.78rem !important;
+    min-height: 41px !important;
+    font-weight: 500 !important;
+    text-align: left !important;
+    transition: all 0.2s var(--ease-futuristic) !important;
+}
+
+div[class*="st-key-nav_"][class*="_active"] button {
+    background: linear-gradient(90deg, rgba(30, 115, 182, 0.38) 0%, rgba(92, 139, 189, 0.18) 100%) !important;
+    border: 1px solid rgba(122, 159, 204, 0.55) !important;
+    border-left: 4px solid var(--kdu-orange) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 12px rgba(30, 115, 182, 0.28);
+}
+
+div[class*="st-key-nav_"][class*="_inactive"] button {
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    color: #DCE8F7 !important;
+}
+
+div[class*="st-key-nav_"][class*="_inactive"] button:hover {
+    background-color: rgba(30, 115, 182, 0.22) !important;
+    border-color: rgba(122, 159, 204, 0.35) !important;
+    color: #FFFFFF !important;
+    transform: translateX(3px);
+}
+
+/* Support areas list with pulsing beacon dots */
+.uc-support-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 4px 0 8px 0;
+}
+
+.uc-support-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(30, 115, 182, 0.14);
+    border: 1px solid rgba(122, 159, 204, 0.26);
+    color: #E3EDF7;
+    font-size: 0.80rem;
+    font-weight: 500;
+    line-height: 1.3;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-futuristic);
+}
+
+.uc-support-item:hover {
+    background: rgba(30, 115, 182, 0.26);
+    border-color: rgba(231, 118, 0, 0.55);
+    transform: translateX(2px);
+}
+
+.uc-support-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--kdu-orange-glow);
+    box-shadow: 0 0 8px rgba(255, 158, 44, 0.7);
+    flex-shrink: 0;
+    animation: ucDotPulse 3s ease-in-out infinite;
+}
+
+.uc-support-item:nth-child(2n) .uc-support-dot {
+    background-color: #7CC4FA;
+    box-shadow: 0 0 8px rgba(124, 196, 250, 0.7);
+    animation-delay: 0.6s;
+}
+
+.uc-support-item:nth-child(3n) .uc-support-dot {
+    animation-delay: 1.2s;
+}
+
+/* Sidebar privacy note */
+.uc-privacy-box {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(0, 0, 48, 0.45);
+    border: 1px solid rgba(122, 159, 204, 0.34);
+    border-left: 3px solid var(--kdu-orange);
+    color: #DCE8F7;
+    font-size: 0.75rem;
+    line-height: 1.45;
+}
+
+.uc-privacy-box strong {
+    color: #FFBE73;
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.77rem;
+    letter-spacing: 0.02em;
+}
+
+/* Decorative curved KDU ribbon footer at bottom of sidebar */
+.uc-sidebar-ribbon {
+    margin-top: 14px;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    line-height: 0;
+}
+
+.uc-sidebar-ribbon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ==========================================================================
+   Futuristic KDU Booklet Welcome Hero
+   ========================================================================== */
+
+.uc-hero-booklet {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 30px 32px;
+    margin: 4px 0 20px 0;
+    border-radius: 22px;
+    background: linear-gradient(125deg, #000074 0%, #06107E 62%, #000052 100%);
+    border: 1px solid rgba(122, 159, 204, 0.35);
+    box-shadow: 0 14px 36px rgba(0, 0, 116, 0.22);
+    animation: ucFadeSlideUp 0.55s var(--ease-futuristic) both;
+}
+
+.uc-hero-arcs {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 56%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.uc-hero-arcs svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    animation: ucArcFloat 8s ease-in-out infinite;
+    transform-origin: bottom right;
+}
+
+.uc-hero-left {
+    position: relative;
+    z-index: 2;
+    max-width: 540px;
+}
+
+.uc-hero-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+/* Animated orbital ring echoing the KJMS spiral motif */
+.uc-logo-orbit {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.uc-logo-orbit::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: var(--kdu-orange-glow);
+    border-right-color: rgba(255, 255, 255, 0.72);
+    animation: ucOrbitSpin 9s linear infinite;
+}
+
+.uc-logo-orbit::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    border-bottom-color: #7CC4FA;
+    border-left-color: rgba(231, 118, 0, 0.5);
+    animation: ucOrbitSpinReverse 13s linear infinite;
+}
+
+.uc-welcome-icon {
+    width: 72px;
+    height: 72px;
+    padding: 7px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 0 22px rgba(30, 115, 182, 0.45);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+}
+
+.uc-welcome-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.uc-welcome-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 158, 44, 0.65);
+    color: #FFCA8A;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.uc-hero-kicker {
+    color: #CFE3FA;
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.uc-hero-kicker span {
+    color: var(--kdu-orange-glow);
+    font-weight: 800;
+}
+
+.uc-hero-booklet h1 {
+    font-size: clamp(1.65rem, 3.1vw, 2.2rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+    margin: 0 0 10px 0;
+    text-shadow: 0 2px 12px rgba(0, 0, 50, 0.35);
+}
+
+.uc-hero-booklet p {
+    color: #E3EDF7;
+    font-size: 1rem;
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* ==========================================================================
+   Suggestion cards — glassmorphic, futuristic hover sweep & stagger entrance
+   ========================================================================== */
+
+div[class*="st-key-suggestion_"] {
+    animation: ucFadeSlideUp 0.55s var(--ease-futuristic) both;
+}
+
+.st-key-suggestion_gpa { animation-delay: 0.06s; }
+.st-key-suggestion_exam { animation-delay: 0.12s; }
+.st-key-suggestion_wellbeing { animation-delay: 0.18s; }
+.st-key-suggestion_career { animation-delay: 0.24s; }
+
+div[class*="st-key-suggestion_"] button {
+    position: relative;
+    overflow: hidden;
+    background: var(--kdu-surface-glass) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--kdu-border) !important;
+    border-left: 4px solid var(--kdu-blue) !important;
+    border-radius: 15px !important;
+    padding: 16px 18px !important;
+    min-height: 94px !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    box-shadow: var(--kdu-shadow-sm);
+    color: var(--kdu-text) !important;
+    line-height: 1.45 !important;
+    transition: transform 0.22s var(--ease-futuristic),
+        border-color 0.22s var(--ease-futuristic),
+        box-shadow 0.22s var(--ease-futuristic),
+        background-color 0.22s ease !important;
+    margin-bottom: 10px;
+}
+
+.st-key-suggestion_gpa button { border-left-color: var(--kdu-navy) !important; }
+.st-key-suggestion_exam button { border-left-color: var(--kdu-orange) !important; }
+.st-key-suggestion_wellbeing button { border-left-color: var(--kdu-blue) !important; }
+.st-key-suggestion_career button { border-left-color: var(--kdu-steel) !important; }
+
+/* Futuristic light-sweep effect on hover */
+div[class*="st-key-suggestion_"] button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(30, 115, 182, 0.08) 48%,
+        rgba(231, 118, 0, 0.08) 54%,
+        transparent 80%
+    );
+    transform: translateX(-110%);
+    transition: transform 0.65s var(--ease-futuristic);
+    pointer-events: none;
+}
+
+div[class*="st-key-suggestion_"] button > div {
+    width: 100%;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    gap: 11px;
+}
+
+div[class*="st-key-suggestion_"] button p {
+    margin: 0 !important;
+    font-size: 0.88rem !important;
+    color: var(--kdu-muted) !important;
+    line-height: 1.42 !important;
+    text-align: left !important;
+}
+
+div[class*="st-key-suggestion_"] button p:first-child strong {
+    color: var(--kdu-navy) !important;
+    font-size: 0.97rem !important;
+    font-weight: 700 !important;
+    display: inline-block;
+    margin-bottom: 2px;
+}
+
+div[class*="st-key-suggestion_"] button [data-testid="stIconMaterial"] {
+    color: var(--kdu-blue) !important;
+    font-size: 1.32rem !important;
+    margin-top: 2px;
+    transition: transform 0.22s var(--ease-futuristic), color 0.22s ease;
+}
+
+.st-key-suggestion_exam button [data-testid="stIconMaterial"] {
+    color: var(--kdu-orange) !important;
+}
+
+div[class*="st-key-suggestion_"] button:hover {
+    border-color: var(--kdu-blue) !important;
+    background: #FFFFFF !important;
+    box-shadow: var(--kdu-shadow-md), var(--kdu-shadow-glow) !important;
+    transform: translateY(-3px);
+}
+
+div[class*="st-key-suggestion_"] button:hover::after {
+    transform: translateX(110%);
+}
+
+div[class*="st-key-suggestion_"] button:hover [data-testid="stIconMaterial"] {
+    transform: scale(1.12);
+    color: var(--kdu-orange) !important;
+}
+
+/* ==========================================================================
+   Compact KDU Booklet Page Header (GPA Calculator & About pages)
+   ========================================================================== */
+
+.uc-page-header {
+    position: relative;
+    overflow: hidden;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #000074 0%, #091380 70%, #000052 100%);
+    border: 1px solid rgba(122, 159, 204, 0.3);
+    box-shadow: 0 10px 26px rgba(0, 0, 116, 0.16);
+    animation: ucFadeSlideUp 0.48s var(--ease-futuristic) both;
+}
+
+.uc-page-header-arcs {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 44%;
+    pointer-events: none;
+}
+
+.uc-page-header-arcs svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.uc-page-header-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+}
+
+.uc-page-eyebrow {
+    display: inline-block;
+    color: #FFCA8A;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin-bottom: 5px;
+}
+
+.uc-page-header h1 {
+    font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px 0;
+    line-height: 1.2;
+}
+
+.uc-page-header p {
+    color: #DCE8F7;
+    font-size: 0.94rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   Chat messages (animated entrance, KDU navy/blue/orange styling)
+   ========================================================================== */
+
+[data-testid="stChatMessage"] {
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    animation: ucFadeSlideUp 0.35s var(--ease-futuristic) both;
+}
+
+/* Right-aligned user bubble — KDU steel/ice glass with navy border */
+div[class*="st-key-umsg_"] [data-testid="stChatMessage"] {
+    flex-direction: row-reverse;
+    background: linear-gradient(135deg, #E8F1FC 0%, #F2F7FD 100%);
+    border: 1px solid #9EC0E6;
+    border-right: 4px solid var(--kdu-navy);
+    border-radius: 18px 18px 4px 18px;
+    max-width: 82%;
+    margin-left: auto;
+    box-shadow: var(--kdu-shadow-sm);
+}
+
+div[class*="st-key-umsg_"] [data-testid="stChatMessageContent"] {
+    text-align: left;
+    color: var(--kdu-text);
+}
+
+div[class*="st-key-umsg_"] [data-testid="stChatMessageContent"] p {
+    color: var(--kdu-text);
+    line-height: 1.55;
+    margin-bottom: 0;
+}
+
+/* Clean glassmorphic assistant card with KDU blue left indicator */
+div[class*="st-key-amsg_"] [data-testid="stChatMessage"] {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--kdu-border);
+    border-left: 4px solid var(--kdu-orange);
+    border-radius: 18px 18px 18px 4px;
+    box-shadow: var(--kdu-shadow-sm);
+    max-width: 96%;
+    transition: box-shadow 0.2s ease;
+}
+
+div[class*="st-key-amsg_"] [data-testid="stChatMessage"]:hover {
+    box-shadow: var(--kdu-shadow-md);
+}
+
+div[class*="st-key-amsg_"] [data-testid="stChatMessageContent"] {
+    color: var(--kdu-text);
+    line-height: 1.64;
+}
+
+/* Futuristic floating chat input dock */
+[data-testid="stChatInput"] {
+    border: 1.5px solid var(--kdu-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 116, 0.09) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+[data-testid="stChatInput"]:focus-within {
+    border-color: var(--kdu-blue) !important;
+    box-shadow: 0 0 0 3px rgba(30, 115, 182, 0.14), 0 8px 28px rgba(0, 0, 116, 0.14) !important;
+}
+
+/* Out-of-scope neutral response card */
+.uc-neutral-notice {
+    background-color: #EEF4FB;
+    border: 1px solid #C4D7EC;
+    border-left: 4px solid var(--kdu-steel);
+    border-radius: 11px;
+    padding: 14px 16px;
+    color: var(--kdu-text);
+    line-height: 1.55;
+}
+
+.uc-neutral-notice-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--kdu-navy);
+    margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   Knowledge source cards
+   ========================================================================== */
+
+.uc-source-card {
+    background: linear-gradient(135deg, #F8FAFE 0%, #FFFFFF 100%);
+    border: 1px solid var(--kdu-border-soft);
+    border-left: 3px solid var(--kdu-blue);
+    border-radius: 11px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    transition: transform 0.18s var(--ease-futuristic), border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.uc-source-card:hover {
+    transform: translateX(3px);
+    border-color: var(--kdu-blue);
+    border-left-color: var(--kdu-orange);
+    box-shadow: var(--kdu-shadow-sm);
+}
+
+.uc-source-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.uc-source-ref {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #000074 0%, #1E73B6 100%);
+    color: #FFFFFF;
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.uc-source-name {
+    color: var(--kdu-navy);
+    font-size: 0.88rem;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.uc-source-meta {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background-color: #FFFFFF;
+    border: 1px solid var(--kdu-border);
+    color: var(--kdu-muted);
+}
+
+.uc-source-meta-cat {
+    background-color: #FFF3E5;
+    border-color: #F6C285;
+    color: #9A4800;
+}
+
+.uc-source-passage {
+    color: #24344D;
+    font-size: 0.86rem;
+    line-height: 1.56;
+    white-space: pre-wrap;
+    margin: 0;
+}
+
+/* ==========================================================================
+   Ontology insights chips (matched to KDU booklet palette)
+   ========================================================================== */
+
+.uc-onto-group {
+    margin-bottom: 12px;
+}
+
+.uc-onto-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--kdu-navy);
+    margin-bottom: 6px;
+}
+
+.uc-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.uc-chip {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    line-height: 1.3;
+    border: 1px solid transparent;
+    transition: transform 0.16s var(--ease-futuristic), box-shadow 0.16s ease;
+}
+
+.uc-chip:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 116, 0.10);
+}
+
+/* Detected concepts — KDU deep navy tint */
+.uc-chip-detected {
+    background-color: #E3E7F8;
+    border-color: #9CA8E0;
+    color: #000074;
+}
+
+/* Related concepts — KDU cerulean blue tint */
+.uc-chip-related {
+    background-color: #E1F0FB;
+    border-color: #9AC8EC;
+    color: #0E4D82;
+}
+
+/* Referral categories — KDU amber orange tint */
+.uc-chip-referral {
+    background-color: #FFF1E0;
+    border-color: #F6BD7A;
+    color: #9A4800;
+}
+
+/* Search expansion terms — KDU steel-blue neutral */
+.uc-chip-term {
+    background-color: #F0F5FB;
+    border-color: #C7D7E9;
+    color: #354D6B;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   GPA Calculator dashboard
+   ========================================================================== */
+
+.st-key-gpa_formula_box {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F4F8FD 100%);
+    border: 1px solid var(--kdu-border);
+    border-left: 4px solid var(--kdu-orange);
+    border-radius: 14px;
+    padding: 16px 20px 10px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--kdu-shadow-sm);
+    animation: ucFadeSlideUp 0.48s var(--ease-futuristic) both;
+}
+
+.st-key-gpa_highlight_metric [data-testid="stMetric"] {
+    background: linear-gradient(135deg, #000074 0%, #1E73B6 100%);
+    border: 2px solid var(--kdu-orange) !important;
+    animation: ucGlowPulse 3.6s ease-in-out infinite;
+}
+
+.st-key-gpa_highlight_metric [data-testid="stMetricLabel"],
+.st-key-gpa_highlight_metric [data-testid="stMetricLabel"] p,
+.st-key-gpa_highlight_metric [data-testid="stMetricLabel"] span {
+    color: #FFCA8A !important;
+}
+
+.st-key-gpa_highlight_metric [data-testid="stMetricValue"] {
+    color: #FFFFFF !important;
+}
+
+.st-key-gpa_calc_btn button {
+    background: linear-gradient(135deg, #000074 0%, #1E73B6 100%) !important;
+    border: 1px solid #1E73B6 !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 116, 0.24);
+    transition: transform 0.18s var(--ease-futuristic), box-shadow 0.18s ease !important;
+}
+
+.st-key-gpa_calc_btn button:hover {
+    transform: translateY(-1px);
+    border-color: var(--kdu-orange) !important;
+    box-shadow: 0 6px 20px rgba(30, 115, 182, 0.34);
+}
+
+/* ==========================================================================
+   About page — animated futuristic pipeline & tech stack cards
+   ========================================================================== */
+
+.uc-pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 16px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(235, 242, 250, 0.9) 100%);
+    border: 1px solid var(--kdu-border);
+    border-radius: 16px;
+    box-shadow: var(--kdu-shadow-sm);
+    margin: 8px 0 18px 0;
+    animation: ucFadeSlideUp 0.5s var(--ease-futuristic) both;
+}
+
+.uc-pipe-step {
+    flex: 1 1 118px;
+    max-width: 148px;
+    min-width: 108px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--kdu-border);
+    border-top: 3px solid var(--kdu-blue);
+    border-radius: 12px;
+    padding: 12px 9px;
+    text-align: center;
+    box-shadow: var(--kdu-shadow-sm);
+    transition: transform 0.2s var(--ease-futuristic), box-shadow 0.2s ease;
+    animation: ucPipeAccent 4.5s ease-in-out infinite;
+}
+
+.uc-pipe-step:nth-of-type(2) { animation-delay: 0.4s; }
+.uc-pipe-step:nth-of-type(3) { animation-delay: 0.8s; }
+.uc-pipe-step:nth-of-type(4) { animation-delay: 1.2s; }
+.uc-pipe-step:nth-of-type(5) { animation-delay: 1.6s; }
+.uc-pipe-step:nth-of-type(6) { animation-delay: 2.0s; }
+
+.uc-pipe-step:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--kdu-shadow-md);
+}
+
+.uc-pipe-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #000074 0%, #1E73B6 100%);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.uc-pipe-title {
+    color: var(--kdu-navy);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.uc-pipe-sub {
+    color: var(--kdu-muted);
+    font-size: 0.72rem;
+    margin-top: 3px;
+    line-height: 1.3;
+}
+
+.uc-pipe-arrow {
+    color: var(--kdu-orange);
+    font-size: 1.15rem;
+    font-weight: 800;
+    user-select: none;
+}
+
+.uc-tech-card {
+    background: var(--kdu-surface-glass);
+    border: 1px solid var(--kdu-border);
+    border-top: 3px solid var(--kdu-steel);
+    border-radius: 13px;
+    padding: 13px 14px;
+    height: 100%;
+    box-shadow: var(--kdu-shadow-sm);
+    margin-bottom: 10px;
+    transition: transform 0.2s var(--ease-futuristic), border-top-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.uc-tech-card:hover {
+    transform: translateY(-3px);
+    border-top-color: var(--kdu-orange);
+    box-shadow: var(--kdu-shadow-md);
+}
+
+.uc-tech-layer {
+    color: var(--kdu-blue);
+    font-size: 0.70rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 3px;
+}
+
+.uc-tech-name {
+    color: var(--kdu-navy);
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.uc-tech-desc {
+    color: var(--kdu-muted);
+    font-size: 0.80rem;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   Responsive adjustments
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .uc-hero-booklet {
+        padding: 22px 20px;
+    }
+
+    .uc-hero-arcs {
+        width: 70%;
+        opacity: 0.55;
+    }
+
+    .uc-page-header-arcs {
+        opacity: 0.4;
+    }
+
+    div[class*="st-key-umsg_"] [data-testid="stChatMessage"],
+    div[class*="st-key-amsg_"] [data-testid="stChatMessage"] {
+        max-width: 100%;
+    }
+
+    .uc-pipe-arrow {
+        display: none;
+    }
+
+    .uc-pipe-step {
+        max-width: none;
+        flex: 1 1 44%;
+    }
+}

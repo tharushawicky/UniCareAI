@@ -1,0 +1,29 @@
+digraph UniCare {
+graph [newrank=true,bgcolor="white",pad=.2,ranksep=.35,nodesep=.27,fontname="DejaVu Sans",fontsize=18,labelloc=t,label="UniCare AI    /    Local system architecture\n "]
+node [shape=box,style="rounded,filled",fillcolor="#edf4fc",color="#9bb8db",fontname="DejaVu Sans",fontsize=12,margin=".16,.10",fontcolor="#102d49"]
+edge [fontname="DejaVu Sans",fontsize=10,color="#456483",fontcolor="#33506a",arrowsize=.7]
+subgraph cluster_index {label="01    Build the index";fontsize=13;color="#d5dfed";margin=14;
+pdf[label="KDU policies and guides\nWellbeing resources"]
+chunks[label="pypdf • clean and split\n200 words / 40 overlap\nKeep file and page"]
+embed[label="Ollama • nomic-embed-text\n768 dimensions"]
+db[label="ChromaDB\n683 indexed chunks",fillcolor="#ccefe6"]
+pdf->chunks->embed->db
+}
+subgraph cluster_chat {label="02    Handle a student question";fontsize=13;color="#d5dfed";margin=14;
+ui[label="Streamlit chat"]
+safe[label="Safety and privacy checks"]
+context[label="Session details and\nacademic clarification"]
+ont[label="RDFLib • UniCare ontology\nConcepts, terms and referrals",fillcolor="#ccefe6"]
+search[label="Embed query • combine vector\nand keyword results\nFilter by faculty and rerank"]
+validate[label="Check evidence and choose response"]
+llm[label="Prompt with passages and concepts\nOllama • llama3.2:3b"]
+out[label="Streamlit response\nSources and ontology insights when available",fillcolor="#153451",fontcolor="white"]
+ui->safe->context->ont->search->validate
+validate->llm[label=" generation"]
+llm->out
+validate->out[label=" validated excerpt, GPA\n or insufficient evidence"]
+}
+db->search[label=" passages"]
+safe->out[label=" privacy, crisis\n or scope response",constraint=false,color="#b05a31"]
+context->out[label=" missing details",style=dashed,constraint=false]
+}
