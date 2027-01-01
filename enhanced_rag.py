@@ -8,6 +8,17 @@ from safety import check_safety
 
 from academic_validator import validate_academic_query
 
+from ontology_handler import analyze_query
+
+from response_support import (
+    add_citations,
+    clarification_for,
+    counsellor_contacts,
+    is_abstention,
+    referral_section,
+    source_note
+)
+
 LLM_MODEL = "llama3.2:3b"
 
 
@@ -79,7 +90,9 @@ STUDENT WELLBEING
 
 EVIDENCE AND REFERENCES
 
-18. Cite supporting documents using their reference IDs after relevant claims.
+18. End every sentence or bullet that uses a reference
+    with its ID, for example: "Take short breaks [2]."
+    Do not write a separate reference list.
 
 19. Do not invent PDF page numbers.
 
@@ -161,6 +174,23 @@ def build_context(documents):
 
 def service_guidance(question, documents, analysis):
     profile = analysis.get("evidence_profile")
+    if profile == "counselling":
+        return counsellor_contacts(documents)
+    if "FinancialDifficulty" in analysis.get("detected_concepts", []) and re.search(
+            r"\b(pay|afford|loans?|help|support|assistance|aid)\b", question, re.I):
+        loan = policy_excerpt(documents, "handbook",
+            r"Bank loan facilities are available.{1,120}?Sri Lanka\.")
+        late = policy_excerpt(documents, "handbook",
+            r"Any student failing to pay the course fee.{1,160}?discontinued from the course")
+        if loan:
+            answer = ("I\u2019m sorry you\u2019re dealing with this. The Day Scholar Handbook "
+                      "mentions one funding option.\n\n- " + loan)
+            if late:
+                answer += ("\n\nTalk to the university before the due date, because the "
+                           "handbook also says:\n\n- " + late)
+            return answer + ("\n\nI couldn\u2019t find a hardship fund or fee waiver in the "
+                             "retrieved passages. The handbook is from 2021, so confirm the "
+                             "current options.")
     if profile == "leave" and re.search(
             r"requirements?|procedure|apply|how|submit|certificate|deadline", question, re.I
     ) and not re.search(r"honours|classification|fees|eligibility|repeat", question, re.I):
@@ -228,6 +258,24 @@ def generate_enhanced_answer(question):
                 "safety_category": safety["category"]
             }
         }
+    # Ask what the student means before searching for anything
+    initial = analyze_query(question)
+
+    clarification = clarification_for(question, initial)
+
+    if clarification:
+
+        initial["answer_mode"] = "clarification"
+
+        return {
+
+            "answer": clarification,
+
+            "documents": [],
+
+            "analysis": initial
+        }
+
     # Step 1: Enhanced retrieval
     documents, analysis = enhanced_retrieve(
         question
@@ -243,6 +291,15 @@ def generate_enhanced_answer(question):
         academic_answer = service_guidance(question, documents, analysis)
         if academic_answer:
             analysis["answer_mode"] = "policy excerpt or fallback"
+
+            if (analysis.get("evidence_profile") == "report"
+                    or "FinancialDifficulty" in analysis["detected_concepts"]):
+
+                referral = referral_section(analysis)
+
+                if referral:
+
+                    academic_answer += "\n\n" + referral
 
     if academic_answer is not None:
 
@@ -332,6 +389,12 @@ Cite relevant references using their supplied IDs.
     }
     profile = analysis.get("evidence_profile")
     user_prompt += "\n" + guidance.get(profile, "")
+    if analysis.get("focused_sources"):
+        user_prompt += (
+            "\nUse only passages that address this concern. Leave out "
+            "unrelated rules. Do not suggest offices or contacts that "
+            "the passages do not name. If the passages only partly "
+            "answer the question, say what they do not cover.")
     user_prompt += f"\nCite only reference IDs [1] through [{len(documents)}]. Omit page and clause numbers."
 
     # Step 6: Generate response
@@ -360,14 +423,27 @@ Cite relevant references using their supplied IDs.
         }
     )
 
-    answer = response["message"]["content"]
+    answer, cited, citation_mode = add_citations(
+        response["message"]["content"], documents
+    )
 
-    if profile and (not re.search(r"\[\d+\]", answer) or
-                    any(not 1 <= int(n) <= len(documents) for n in re.findall(r"\[(\d+)\]", answer))
+    analysis["citation_mode"] = citation_mode
+
+    if profile and not is_abstention(answer) and (not cited
                     or re.search(r"\b(?:page|clause|section)\s*\d", answer, re.I)):
         answer = ("I couldn’t verify the citations in the generated response. "
                   "Please review the retrieved passages or check with the relevant department.")
         analysis["answer_mode"] = "citation fallback"
+
+    else:
+
+        sections = [
+            answer,
+            source_note(cited, documents, answer),
+            referral_section(analysis)
+        ]
+
+        answer = "\n\n".join(part for part in sections if part)
 
     # Step 7: Return complete result
     return {

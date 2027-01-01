@@ -4,29 +4,148 @@
    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
    xmlns:uni="https://example.org/unicare#"
 >
+  <rdf:Description rdf:about="https://example.org/unicare#StudentServicesGuide">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#GuidanceDocument"/>
+    <rdfs:label>StudentServicesGuide</rdfs:label>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#StudentCounselling"/>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#UniversityAdjustment"/>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#EmotionalDistress"/>
+    <uni:hasFileName>KDU_Student_Services.pdf</uni:hasFileName>
+    <uni:resourceTitle>KDU Student Services and Facilities</uni:resourceTitle>
+    <uni:description>Counselling, careers, medical and campus services.</uni:description>
+    <uni:source>https://kdu.ac.lk/facilities-for-students/</uni:source>
+    <uni:eligibility>KDU students. Services vary by campus.</uni:eligibility>
+    <uni:guidanceType>institutional</uni:guidanceType>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#ExaminationStress">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#StressConcern"/>
+    <rdfs:label>ExaminationStress</rdfs:label>
+    <uni:relatedTo rdf:resource="https://example.org/unicare#TimeManagement"/>
+    <uni:recommendsResource rdf:resource="https://example.org/unicare#StressGuidance"/>
+    <uni:requiresReferral rdf:resource="https://example.org/unicare#UniversityCounsellingService"/>
+    <uni:hasKeyword>exam stress</uni:hasKeyword>
+    <uni:hasKeyword>examination stress</uni:hasKeyword>
+    <uni:hasKeyword>exam anxiety</uni:hasKeyword>
+    <uni:hasKeyword>stressed about exams</uni:hasKeyword>
+    <uni:hasKeyword>stress about exam</uni:hasKeyword>
+    <uni:hasKeyword>stress about exams</uni:hasKeyword>
+    <uni:hasKeyword>exam pressure</uni:hasKeyword>
+    <uni:hasKeyword>exam fear</uni:hasKeyword>
+    <uni:hasKeyword>afraid of exams</uni:hasKeyword>
+    <uni:hasKeyword>scared of exams</uni:hasKeyword>
+    <uni:hasKeyword>worried about exams</uni:hasKeyword>
+    <uni:hasKeyword>exam tension</uni:hasKeyword>
+    <uni:hasKeyword>stressed about exam</uni:hasKeyword>
+    <uni:hasKeyword>overwhelmed by exams</uni:hasKeyword>
+    <uni:hasKeyword>nervous about exams</uni:hasKeyword>
+    <uni:hasSearchTerm>exam preparation</uni:hasSearchTerm>
+    <uni:hasSearchTerm>revision strategies</uni:hasSearchTerm>
+    <uni:hasSearchTerm>stress management</uni:hasSearchTerm>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#relatedTo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/unicare#StudentConcern"/>
+    <rdfs:range rdf:resource="https://example.org/unicare#StudentConcern"/>
+  </rdf:Description>
   <rdf:Description rdf:about="https://example.org/unicare#TimeManagement">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://example.org/unicare#StressConcern"/>
     <rdfs:label>TimeManagement</rdfs:label>
+    <uni:recommendsResource rdf:resource="https://example.org/unicare#StressGuidance"/>
     <uni:hasKeyword>time management</uni:hasKeyword>
     <uni:hasKeyword>study timetable</uni:hasKeyword>
     <uni:hasKeyword>study schedule</uni:hasKeyword>
+    <uni:hasSearchTerm>revision schedule</uni:hasSearchTerm>
+    <uni:hasSearchTerm>manageable chunks</uni:hasSearchTerm>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#FirstClassEligibility">
+  <rdf:Description rdf:about="https://example.org/unicare#Student">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#CounsellorDirectory">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#DegreeConcern"/>
-    <rdfs:label>FirstClassEligibility</rdfs:label>
-    <uni:relatedTo rdf:resource="https://example.org/unicare#DegreeClassification"/>
-    <uni:relatedTo rdf:resource="https://example.org/unicare#GPACalculation"/>
-    <uni:hasKeyword>first class</uni:hasKeyword>
-    <uni:hasKeyword>first-class</uni:hasKeyword>
-    <uni:hasKeyword>1st class</uni:hasKeyword>
-    <uni:hasKeyword>first class honours</uni:hasKeyword>
-    <uni:hasKeyword>first class degree</uni:hasKeyword>
-    <uni:hasKeyword>get a first</uni:hasKeyword>
-    <uni:hasKeyword>first class eligibility</uni:hasKeyword>
-    <uni:hasSearchTerm>award of a first class</uni:hasSearchTerm>
-    <uni:hasSearchTerm>final grade point average</uni:hasSearchTerm>
+    <rdf:type rdf:resource="https://example.org/unicare#GuidanceDocument"/>
+    <rdfs:label>CounsellorDirectory</rdfs:label>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#StudentCounselling"/>
+    <uni:hasFileName>KDU_Counselling_Services.pdf</uni:hasFileName>
+    <uni:resourceTitle>KDU Counsellor Details</uni:resourceTitle>
+    <uni:description>University counsellors and Faculty of Computing counsellors.</uni:description>
+    <uni:source>https://foc.kdu.ac.lk/counsellors-details/</uni:source>
+    <uni:eligibility>KDU students. The faculty counsellors listed are for the Faculty of Computing.</uni:eligibility>
+    <uni:guidanceType>institutional</uni:guidanceType>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#source">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/unicare#SupportResource"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#ExaminationFailure">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#ExaminationConcern"/>
+    <rdfs:label>ExaminationFailure</rdfs:label>
+    <uni:relatedTo rdf:resource="https://example.org/unicare#RepeatExamination"/>
+    <uni:hasKeyword>fail an examination</uni:hasKeyword>
+    <uni:hasKeyword>fail a subject</uni:hasKeyword>
+    <uni:hasKeyword>failed a module</uni:hasKeyword>
+    <uni:hasKeyword>exam failure</uni:hasKeyword>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#ReferralService">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/unicare#SupportService"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#Harassment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#SafetyConcern"/>
+    <rdfs:label>Harassment</rdfs:label>
+    <uni:requiresReferral rdf:resource="https://example.org/unicare#StudentSupportService"/>
+    <uni:hasKeyword>harassment</uni:hasKeyword>
+    <uni:hasKeyword>intimidation</uni:hasKeyword>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#UniversityAdjustment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#AdjustmentConcern"/>
+    <rdfs:label>UniversityAdjustment</rdfs:label>
+    <uni:relatedTo rdf:resource="https://example.org/unicare#StudentCounselling"/>
+    <uni:recommendsResource rdf:resource="https://example.org/unicare#StudentServicesGuide"/>
+    <uni:requiresReferral rdf:resource="https://example.org/unicare#UniversityCounsellingService"/>
+    <uni:hasKeyword>homesick</uni:hasKeyword>
+    <uni:hasKeyword>university adjustment</uni:hasKeyword>
+    <uni:hasKeyword>adjust to university</uni:hasKeyword>
+    <uni:hasKeyword>adjusting to university</uni:hasKeyword>
+    <uni:hasKeyword>adjust to campus</uni:hasKeyword>
+    <uni:hasKeyword>settling in</uni:hasKeyword>
+    <uni:hasKeyword>miss my family</uni:hasKeyword>
+    <uni:hasKeyword>miss home</uni:hasKeyword>
+    <uni:hasKeyword>making friends</uni:hasKeyword>
+    <uni:hasKeyword>make friends</uni:hasKeyword>
+    <uni:hasKeyword>new to university</uni:hasKeyword>
+    <uni:hasSearchTerm>difficulties adjusting</uni:hasSearchTerm>
+    <uni:hasSearchTerm>schedule a consultation</uni:hasSearchTerm>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#hasFileName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/unicare#GuidanceDocument"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#AcademicRegulations">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#GuidanceDocument"/>
+    <rdfs:label>AcademicRegulations</rdfs:label>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#GPACalculation"/>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#RepeatExamination"/>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#DegreeClassification"/>
+    <uni:hasFileName>KDU_Degree_Regulations_2024.pdf.pdf</uni:hasFileName>
+    <uni:resourceTitle>KDU Degree Regulations 2024</uni:resourceTitle>
+    <uni:description>Rules for examinations, grades, GPA and degree classes.</uni:description>
+    <uni:source>General Sir John Kotelawala Defence University</uni:source>
+    <uni:eligibility>KDU students. Confirm programme rules with your faculty.</uni:eligibility>
+    <uni:guidanceType>institutional</uni:guidanceType>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/unicare#SupportResource"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://example.org/unicare#UniversityPolicies">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -55,16 +174,177 @@
     <uni:hasSearchTerm>university exit policy</uni:hasSearchTerm>
     <uni:hasSearchTerm>student disciplinary regulations</uni:hasSearchTerm>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#DegreeClassification">
+  <rdf:Description rdf:about="https://example.org/unicare#StressGuidance">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#GuidanceDocument"/>
+    <rdfs:label>StressGuidance</rdfs:label>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#ExaminationStress"/>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#EmotionalDistress"/>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#TimeManagement"/>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#AcademicDifficulty"/>
+    <uni:hasFileName>Exam_Stress_Guidance_NHS.pdf</uni:hasFileName>
+    <uni:resourceTitle>Tips on preparing for exams</uni:resourceTitle>
+    <uni:description>Revision, exam-day and stress advice.</uni:description>
+    <uni:source>NHS (United Kingdom)</uni:source>
+    <uni:eligibility>General advice for any student. Not a KDU rule.</uni:eligibility>
+    <uni:guidanceType>general</uni:guidanceType>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#UniversityCounsellingService">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#ReferralService"/>
+    <rdfs:label>UniversityCounsellingService</rdfs:label>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#StudentCounselling"/>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#UniversityAdjustment"/>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#EmotionalDistress"/>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#ExaminationStress"/>
+    <uni:resourceTitle>University Counselling Service</uni:resourceTitle>
+    <uni:description>Trained counsellors support students with study, relationship or adjustment difficulties.</uni:description>
+    <uni:source>https://kdu.ac.lk/facilities-for-students/</uni:source>
+    <uni:eligibility>KDU students.</uni:eligibility>
+    <uni:contactGuidance>Ask me “How do I contact a KDU counsellor?” for the listed contacts.</uni:contactGuidance>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#resourceTitle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/unicare#SupportResource"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#FinancialDifficulty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#FinancialConcern"/>
+    <rdfs:label>FinancialDifficulty</rdfs:label>
+    <uni:supportedBy rdf:resource="https://example.org/unicare#DayScholarHandbook"/>
+    <uni:requiresReferral rdf:resource="https://example.org/unicare#FacultyAdvisingService"/>
+    <uni:hasKeyword>financial</uni:hasKeyword>
+    <uni:hasKeyword>tuition fee</uni:hasKeyword>
+    <uni:hasKeyword>tuition fees</uni:hasKeyword>
+    <uni:hasKeyword>course fee</uni:hasKeyword>
+    <uni:hasKeyword>course fees</uni:hasKeyword>
+    <uni:hasKeyword>pay my fees</uni:hasKeyword>
+    <uni:hasKeyword>can't afford</uni:hasKeyword>
+    <uni:hasKeyword>cannot afford</uni:hasKeyword>
+    <uni:hasKeyword>bank loan</uni:hasKeyword>
+    <uni:hasKeyword>student loan</uni:hasKeyword>
+    <uni:hasKeyword>scholarship</uni:hasKeyword>
+    <uni:hasKeyword>scholarships</uni:hasKeyword>
+    <uni:hasKeyword>bursary</uni:hasKeyword>
+    <uni:hasKeyword>money problems</uni:hasKeyword>
+    <uni:hasSearchTerm>bank loan facilities</uni:hasSearchTerm>
+    <uni:hasSearchTerm>financial matters</uni:hasSearchTerm>
+    <uni:hasSearchTerm>solution for their grievances</uni:hasSearchTerm>
+    <uni:hasSearchTerm>failing to pay the course fee</uni:hasSearchTerm>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#DayScholarHandbook">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#GuidanceDocument"/>
+    <rdfs:label>DayScholarHandbook</rdfs:label>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#AcademicAdvising"/>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#FinancialDifficulty"/>
+    <uni:hasFileName>Dayscholarhandbook09.08.2021.pdf</uni:hasFileName>
+    <uni:resourceTitle>Day Scholar Handbook (2021)</uni:resourceTitle>
+    <uni:description>Course fees, mentoring and rules for day scholars.</uni:description>
+    <uni:source>General Sir John Kotelawala Defence University</uni:source>
+    <uni:eligibility>KDU day scholars.</uni:eligibility>
+    <uni:guidanceType>institutional</uni:guidanceType>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#EmotionalDistress">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#EmotionalConcern"/>
+    <rdfs:label>EmotionalDistress</rdfs:label>
+    <uni:recommendsResource rdf:resource="https://example.org/unicare#StudentServicesGuide"/>
+    <uni:recommendsResource rdf:resource="https://example.org/unicare#StressGuidance"/>
+    <uni:requiresReferral rdf:resource="https://example.org/unicare#UniversityCounsellingService"/>
+    <uni:relatedTo rdf:resource="https://example.org/unicare#StudentCounselling"/>
+    <uni:hasKeyword>lonely</uni:hasKeyword>
+    <uni:hasKeyword>loneliness</uni:hasKeyword>
+    <uni:hasKeyword>sad</uni:hasKeyword>
+    <uni:hasKeyword>depressed</uni:hasKeyword>
+    <uni:hasKeyword>depression</uni:hasKeyword>
+    <uni:hasKeyword>anxious</uni:hasKeyword>
+    <uni:hasKeyword>anxiety</uni:hasKeyword>
+    <uni:hasKeyword>hopeless</uni:hasKeyword>
+    <uni:hasKeyword>overwhelmed</uni:hasKeyword>
+    <uni:hasKeyword>feeling down</uni:hasKeyword>
+    <uni:hasKeyword>burnt out</uni:hasKeyword>
+    <uni:hasKeyword>burned out</uni:hasKeyword>
+    <uni:hasKeyword>burnout</uni:hasKeyword>
+    <uni:hasKeyword>stressed</uni:hasKeyword>
+    <uni:hasKeyword>mental health</uni:hasKeyword>
+    <uni:hasKeyword>no friends</uni:hasKeyword>
+    <uni:hasKeyword>panic attacks</uni:hasKeyword>
+    <uni:hasKeyword>panic attack</uni:hasKeyword>
+    <uni:hasSearchTerm>trained counsellors</uni:hasSearchTerm>
+    <uni:hasSearchTerm>talk to someone you trust</uni:hasSearchTerm>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#AcademicMisconduct">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#PolicyConcern"/>
+    <rdfs:label>AcademicMisconduct</rdfs:label>
+    <uni:supportedBy rdf:resource="https://example.org/unicare#AcademicIntegrityPolicy"/>
+    <uni:hasKeyword>academic misconduct</uni:hasKeyword>
+    <uni:hasKeyword>plagiarism</uni:hasKeyword>
+    <uni:hasKeyword>cheating</uni:hasKeyword>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#hasKeyword">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/unicare#StudentConcern"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#GPACalculation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#GradingConcern"/>
+    <rdfs:label>GPACalculation</rdfs:label>
+    <uni:relatedTo rdf:resource="https://example.org/unicare#DegreeClassification"/>
+    <uni:supportedBy rdf:resource="https://example.org/unicare#AcademicRegulations"/>
+    <uni:hasKeyword>gpa</uni:hasKeyword>
+    <uni:hasKeyword>cgpa</uni:hasKeyword>
+    <uni:hasKeyword>sgpa</uni:hasKeyword>
+    <uni:hasKeyword>fgpa</uni:hasKeyword>
+    <uni:hasKeyword>grade point average</uni:hasKeyword>
+    <uni:hasSearchTerm>grade point average calculation</uni:hasSearchTerm>
+    <uni:hasSearchTerm>grade point value</uni:hasSearchTerm>
+    <uni:hasSearchTerm>credit weighted average</uni:hasSearchTerm>
+    <uni:hasSearchTerm>semester grade point average</uni:hasSearchTerm>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#AcademicDifficulty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#StudyConcern"/>
+    <rdfs:label>AcademicDifficulty</rdfs:label>
+    <uni:recommendsResource rdf:resource="https://example.org/unicare#StressGuidance"/>
+    <uni:relatedTo rdf:resource="https://example.org/unicare#TimeManagement"/>
+    <uni:requiresReferral rdf:resource="https://example.org/unicare#FacultyAdvisingService"/>
+    <uni:hasKeyword>study help</uni:hasKeyword>
+    <uni:hasKeyword>failing my modules</uni:hasKeyword>
+    <uni:hasKeyword>failing my subjects</uni:hasKeyword>
+    <uni:hasKeyword>falling behind</uni:hasKeyword>
+    <uni:hasKeyword>academic difficulties</uni:hasKeyword>
+    <uni:hasKeyword>academic difficulty</uni:hasKeyword>
+    <uni:hasKeyword>struggling with my studies</uni:hasKeyword>
+    <uni:hasKeyword>struggling with studies</uni:hasKeyword>
+    <uni:hasKeyword>struggling with my modules</uni:hasKeyword>
+    <uni:hasKeyword>study plan</uni:hasKeyword>
+    <uni:hasKeyword>study planning</uni:hasKeyword>
+    <uni:hasKeyword>study tips</uni:hasKeyword>
+    <uni:hasKeyword>difficult to study</uni:hasKeyword>
+    <uni:hasKeyword>can't concentrate</uni:hasKeyword>
+    <uni:hasKeyword>cannot understand lectures</uni:hasKeyword>
+    <uni:hasSearchTerm>revision tips</uni:hasSearchTerm>
+    <uni:hasSearchTerm>find a revision style</uni:hasSearchTerm>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#FirstClassEligibility">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="https://example.org/unicare#DegreeConcern"/>
-    <rdfs:label>DegreeClassification</rdfs:label>
-    <uni:supportedBy rdf:resource="https://example.org/unicare#AcademicRegulations"/>
-    <uni:hasKeyword>degree classification</uni:hasKeyword>
-    <uni:hasKeyword>degree class</uni:hasKeyword>
-    <uni:hasKeyword>second class</uni:hasKeyword>
-    <uni:hasSearchTerm>award of classes</uni:hasSearchTerm>
-    <uni:hasSearchTerm>degree classification requirements</uni:hasSearchTerm>
+    <rdfs:label>FirstClassEligibility</rdfs:label>
+    <uni:relatedTo rdf:resource="https://example.org/unicare#DegreeClassification"/>
+    <uni:relatedTo rdf:resource="https://example.org/unicare#GPACalculation"/>
+    <uni:hasKeyword>first class</uni:hasKeyword>
+    <uni:hasKeyword>first-class</uni:hasKeyword>
+    <uni:hasKeyword>1st class</uni:hasKeyword>
+    <uni:hasKeyword>first class honours</uni:hasKeyword>
+    <uni:hasKeyword>first class degree</uni:hasKeyword>
+    <uni:hasKeyword>get a first</uni:hasKeyword>
+    <uni:hasKeyword>first class eligibility</uni:hasKeyword>
+    <uni:hasSearchTerm>award of a first class</uni:hasSearchTerm>
+    <uni:hasSearchTerm>final grade point average</uni:hasSearchTerm>
   </rdf:Description>
   <rdf:Description rdf:about="https://example.org/unicare#RepeatExamination">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -91,13 +371,144 @@
     <uni:hasSearchTerm>re-sitting course units</uni:hasSearchTerm>
     <uni:hasSearchTerm>maximum possible grade</uni:hasSearchTerm>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#Harassment">
+  <rdf:Description rdf:about="https://example.org/unicare#hasSearchTerm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/unicare#StudentConcern"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#DegreeClassification">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#SafetyConcern"/>
-    <rdfs:label>Harassment</rdfs:label>
-    <uni:requiresReferral rdf:resource="https://example.org/unicare#StudentSupportService"/>
-    <uni:hasKeyword>harassment</uni:hasKeyword>
-    <uni:hasKeyword>intimidation</uni:hasKeyword>
+    <rdf:type rdf:resource="https://example.org/unicare#DegreeConcern"/>
+    <rdfs:label>DegreeClassification</rdfs:label>
+    <uni:supportedBy rdf:resource="https://example.org/unicare#AcademicRegulations"/>
+    <uni:hasKeyword>degree classification</uni:hasKeyword>
+    <uni:hasKeyword>degree class</uni:hasKeyword>
+    <uni:hasKeyword>second class</uni:hasKeyword>
+    <uni:hasSearchTerm>award of classes</uni:hasSearchTerm>
+    <uni:hasSearchTerm>degree classification requirements</uni:hasSearchTerm>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#CounsellingConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/unicare#SupportConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#contactGuidance">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/unicare#ReferralService"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#StudentCounselling">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#CounsellingConcern"/>
+    <rdfs:label>StudentCounselling</rdfs:label>
+    <uni:requiresReferral rdf:resource="https://example.org/unicare#UniversityCounsellingService"/>
+    <uni:supportedBy rdf:resource="https://example.org/unicare#StudentServicesGuide"/>
+    <uni:recommendsResource rdf:resource="https://example.org/unicare#CounsellorDirectory"/>
+    <uni:hasKeyword>counselling</uni:hasKeyword>
+    <uni:hasKeyword>counseling</uni:hasKeyword>
+    <uni:hasKeyword>counsellor</uni:hasKeyword>
+    <uni:hasSearchTerm>trained counsellors</uni:hasSearchTerm>
+    <uni:hasSearchTerm>schedule a consultation</uni:hasSearchTerm>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#MedicalLeavePolicy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#GuidanceDocument"/>
+    <rdfs:label>MedicalLeavePolicy</rdfs:label>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#MedicalLeave"/>
+    <uni:hasFileName>By_Laws-SicknessandMedical_Leave.pdf</uni:hasFileName>
+    <uni:resourceTitle>By-Laws on Sickness and Medical Leave</uni:resourceTitle>
+    <uni:description>How to report sickness and submit medical certificates.</uni:description>
+    <uni:source>General Sir John Kotelawala Defence University</uni:source>
+    <uni:eligibility>KDU students. Confirm programme rules with your faculty.</uni:eligibility>
+    <uni:guidanceType>institutional</uni:guidanceType>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#AcademicIntegrityPolicy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#GuidanceDocument"/>
+    <rdfs:label>AcademicIntegrityPolicy</rdfs:label>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#AcademicMisconduct"/>
+    <uni:hasFileName>POLICY-ON-ACADEMIC-HONESTRY-INTEGRITY.pdf</uni:hasFileName>
+    <uni:resourceTitle>Policy on Academic Honesty and Integrity</uni:resourceTitle>
+    <uni:description>Defines academic misconduct and expected conduct.</uni:description>
+    <uni:source>General Sir John Kotelawala Defence University</uni:source>
+    <uni:eligibility>KDU students. Confirm programme rules with your faculty.</uni:eligibility>
+    <uni:guidanceType>institutional</uni:guidanceType>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#supportedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/unicare#StudentConcern"/>
+    <rdfs:range rdf:resource="https://example.org/unicare#GuidanceDocument"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#CareerGuidance">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#CounsellingConcern"/>
+    <rdfs:label>CareerGuidance</rdfs:label>
+    <uni:supportedBy rdf:resource="https://example.org/unicare#CareerPolicy"/>
+    <uni:hasKeyword>career guidance</uni:hasKeyword>
+    <uni:hasKeyword>career advice</uni:hasKeyword>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#CareerPolicy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#GuidanceDocument"/>
+    <rdfs:label>CareerPolicy</rdfs:label>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#CareerGuidance"/>
+    <uni:hasFileName>POLICY-ON-CAREER-GUIDENCE.pdf</uni:hasFileName>
+    <uni:resourceTitle>Policy on Career Guidance</uni:resourceTitle>
+    <uni:description>Career counselling, education and workshops.</uni:description>
+    <uni:source>General Sir John Kotelawala Defence University</uni:source>
+    <uni:eligibility>KDU students.</uni:eligibility>
+    <uni:guidanceType>institutional</uni:guidanceType>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#AcademicAdvising">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#StudyConcern"/>
+    <rdfs:label>AcademicAdvising</rdfs:label>
+    <uni:supportedBy rdf:resource="https://example.org/unicare#DayScholarHandbook"/>
+    <uni:requiresReferral rdf:resource="https://example.org/unicare#FacultyAdvisingService"/>
+    <uni:hasKeyword>academic advisor</uni:hasKeyword>
+    <uni:hasKeyword>academic adviser</uni:hasKeyword>
+    <uni:hasKeyword>academic advising</uni:hasKeyword>
+    <uni:hasKeyword>mentor</uni:hasKeyword>
+    <uni:hasKeyword>mentoring</uni:hasKeyword>
+    <uni:hasKeyword>course coordinator</uni:hasKeyword>
+    <uni:hasSearchTerm>counseling mentoring</uni:hasSearchTerm>
+    <uni:hasSearchTerm>course coordinator</uni:hasSearchTerm>
+    <uni:hasSearchTerm>mentor and mentee</uni:hasSearchTerm>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#RaggingPolicy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#GuidanceDocument"/>
+    <rdfs:label>RaggingPolicy</rdfs:label>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#Ragging"/>
+    <uni:hasFileName>Policy-on-Prevention-of-Ragging-Bullying-Harassment-Discrimination.pdf</uni:hasFileName>
+    <uni:resourceTitle>Policy on Prevention of Ragging, Bullying, Harassment and Discrimination</uni:resourceTitle>
+    <uni:description>Prohibited conduct, reporting and support for victims.</uni:description>
+    <uni:source>General Sir John Kotelawala Defence University</uni:source>
+    <uni:eligibility>KDU day scholars, officer cadets and staff.</uni:eligibility>
+    <uni:guidanceType>institutional</uni:guidanceType>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#GuidanceDocument">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/unicare#SupportResource"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#StudentSupportService">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#ReferralService"/>
+    <rdfs:label>StudentSupportService</rdfs:label>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#Ragging"/>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#Harassment"/>
+    <uni:resourceTitle>KDU reporting channels</uni:resourceTitle>
+    <uni:description>Confidential reporting channels for ragging, bullying and harassment.</uni:description>
+    <uni:source>Policy on Prevention of Ragging, Bullying, Harassment and Discrimination</uni:source>
+    <uni:eligibility>KDU day scholars, officer cadets and staff.</uni:eligibility>
+    <uni:contactGuidance>The policy names your Troop or Squadron Commander, HOD, Dean and “Talk to VC”.</uni:contactGuidance>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#StudyConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/unicare#AcademicConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#SupportService">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/unicare#SupportResource"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://example.org/unicare#MedicalLeave">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -110,23 +521,28 @@
     <uni:hasSearchTerm>medical certificate</uni:hasSearchTerm>
     <uni:hasSearchTerm>absence due to illness</uni:hasSearchTerm>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#StressGuidance">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#GuidanceDocument"/>
-    <rdfs:label>StressGuidance</rdfs:label>
-    <uni:hasFileName>Exam_Stress_Guidance_NHS.pdf</uni:hasFileName>
+  <rdf:Description rdf:about="https://example.org/unicare#eligibility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/unicare#SupportResource"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#hasResource">
+  <rdf:Description rdf:about="https://example.org/unicare#FacultyAdvisingService">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#ReferralService"/>
+    <rdfs:label>FacultyAdvisingService</rdfs:label>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#AcademicDifficulty"/>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#AcademicAdvising"/>
+    <uni:applicableConcern rdf:resource="https://example.org/unicare#FinancialDifficulty"/>
+    <uni:resourceTitle>Course Coordinator, HOD or Dean</uni:resourceTitle>
+    <uni:description>Confidential consultation about a student's difficulties or grievances.</uni:description>
+    <uni:source>Day Scholar Handbook (2021), paragraphs 89 to 91</uni:source>
+    <uni:eligibility>KDU day scholars.</uni:eligibility>
+    <uni:contactGuidance>Start with your Course Coordinator or Squadron Commander, then your HOD or Dean.</uni:contactGuidance>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#requiresReferral">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:domain rdf:resource="https://example.org/unicare#StudentConcern"/>
-    <rdfs:range rdf:resource="https://example.org/unicare#GuidanceDocument"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#AdmissionRequirements">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#AdmissionConcern"/>
-    <rdfs:label>AdmissionRequirements</rdfs:label>
-    <uni:hasKeyword>admission</uni:hasKeyword>
-    <uni:hasKeyword>entry requirements</uni:hasKeyword>
+    <rdfs:range rdf:resource="https://example.org/unicare#ReferralService"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://example.org/unicare#Ragging">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -137,61 +553,57 @@
     <uni:hasKeyword>ragging</uni:hasKeyword>
     <uni:hasKeyword>bullying</uni:hasKeyword>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#hasSearchTerm">
+  <rdf:Description rdf:about="https://example.org/unicare#guidanceType">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="https://example.org/unicare#StudentConcern"/>
+    <rdfs:domain rdf:resource="https://example.org/unicare#GuidanceDocument"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#AcademicIntegrityPolicy">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#GuidanceDocument"/>
-    <rdfs:label>AcademicIntegrityPolicy</rdfs:label>
-    <uni:hasFileName>POLICY-ON-ACADEMIC-HONESTRY-INTEGRITY.pdf</uni:hasFileName>
+  <rdf:Description rdf:about="https://example.org/unicare#GradingConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/unicare#AcademicConcern"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#ExaminationStress">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#StressConcern"/>
-    <rdfs:label>ExaminationStress</rdfs:label>
-    <uni:relatedTo rdf:resource="https://example.org/unicare#TimeManagement"/>
-    <uni:hasResource rdf:resource="https://example.org/unicare#StressGuidance"/>
-    <uni:hasKeyword>exam stress</uni:hasKeyword>
-    <uni:hasKeyword>examination stress</uni:hasKeyword>
-    <uni:hasKeyword>exam anxiety</uni:hasKeyword>
-    <uni:hasKeyword>stressed about exams</uni:hasKeyword>
-    <uni:hasKeyword>stress about exam</uni:hasKeyword>
-    <uni:hasKeyword>stress about exams</uni:hasKeyword>
-    <uni:hasKeyword>exam pressure</uni:hasKeyword>
-    <uni:hasKeyword>exam fear</uni:hasKeyword>
-    <uni:hasKeyword>afraid of exams</uni:hasKeyword>
-    <uni:hasKeyword>scared of exams</uni:hasKeyword>
-    <uni:hasKeyword>worried about exams</uni:hasKeyword>
-    <uni:hasKeyword>exam tension</uni:hasKeyword>
-    <uni:hasKeyword>stressed about exam</uni:hasKeyword>
-    <uni:hasKeyword>overwhelmed by exams</uni:hasKeyword>
-    <uni:hasKeyword>nervous about exams</uni:hasKeyword>
-    <uni:hasSearchTerm>exam preparation</uni:hasSearchTerm>
-    <uni:hasSearchTerm>revision strategies</uni:hasSearchTerm>
-    <uni:hasSearchTerm>stress management</uni:hasSearchTerm>
+  <rdf:Description rdf:about="https://example.org/unicare#hasConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/unicare#Student"/>
+    <rdfs:range rdf:resource="https://example.org/unicare#StudentConcern"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#AcademicMisconduct">
+  <rdf:Description rdf:about="https://example.org/unicare#AdmissionRequirements">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#PolicyConcern"/>
-    <rdfs:label>AcademicMisconduct</rdfs:label>
-    <uni:supportedBy rdf:resource="https://example.org/unicare#AcademicIntegrityPolicy"/>
-    <uni:hasKeyword>academic misconduct</uni:hasKeyword>
-    <uni:hasKeyword>plagiarism</uni:hasKeyword>
-    <uni:hasKeyword>cheating</uni:hasKeyword>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#UniversityAdjustment">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#AdjustmentConcern"/>
-    <rdfs:label>UniversityAdjustment</rdfs:label>
-    <uni:relatedTo rdf:resource="https://example.org/unicare#StudentCounselling"/>
-    <uni:hasKeyword>homesick</uni:hasKeyword>
-    <uni:hasKeyword>university adjustment</uni:hasKeyword>
-    <uni:hasKeyword>adjust to university</uni:hasKeyword>
+    <rdf:type rdf:resource="https://example.org/unicare#AdmissionConcern"/>
+    <rdfs:label>AdmissionRequirements</rdfs:label>
+    <uni:hasKeyword>admission</uni:hasKeyword>
+    <uni:hasKeyword>entry requirements</uni:hasKeyword>
   </rdf:Description>
   <rdf:Description rdf:about="https://example.org/unicare#AcademicConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/unicare#StudentConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#SupportConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/unicare#StudentConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#FinancialConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/unicare#StudentConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#UniversityExit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#PolicyConcern"/>
+    <rdfs:label>UniversityExit</rdfs:label>
+    <uni:hasKeyword>leave university</uni:hasKeyword>
+    <uni:hasKeyword>withdraw</uni:hasKeyword>
+    <uni:hasKeyword>exit policy</uni:hasKeyword>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#ExaminationConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/unicare#AcademicConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#recommendsResource">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/unicare#StudentConcern"/>
+    <rdfs:range rdf:resource="https://example.org/unicare#SupportResource"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#WellbeingConcern">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="https://example.org/unicare#StudentConcern"/>
   </rdf:Description>
@@ -204,168 +616,58 @@
     <uni:hasSearchTerm>maximum grade</uni:hasSearchTerm>
     <uni:hasSearchTerm>grade limitations</uni:hasSearchTerm>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#UniversityConcern">
+  <rdf:Description rdf:about="https://example.org/unicare#SupportResource">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://example.org/unicare#StudentConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#ExampleStudent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/unicare#Student"/>
+    <rdfs:label>ExampleStudent</rdfs:label>
+    <uni:hasConcern rdf:resource="https://example.org/unicare#ExaminationStress"/>
+    <uni:hasConcern rdf:resource="https://example.org/unicare#RepeatExamination"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://example.org/unicare#UniCareOntology">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
     <rdfs:label>UniCare Student Support Ontology</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#hasKeyword">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="https://example.org/unicare#StudentConcern"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#GPACalculation">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#GradingConcern"/>
-    <rdfs:label>GPACalculation</rdfs:label>
-    <uni:relatedTo rdf:resource="https://example.org/unicare#DegreeClassification"/>
-    <uni:supportedBy rdf:resource="https://example.org/unicare#AcademicRegulations"/>
-    <uni:hasKeyword>gpa</uni:hasKeyword>
-    <uni:hasKeyword>cgpa</uni:hasKeyword>
-    <uni:hasKeyword>sgpa</uni:hasKeyword>
-    <uni:hasKeyword>fgpa</uni:hasKeyword>
-    <uni:hasKeyword>grade point average</uni:hasKeyword>
-    <uni:hasSearchTerm>grade point average calculation</uni:hasSearchTerm>
-    <uni:hasSearchTerm>grade point value</uni:hasSearchTerm>
-    <uni:hasSearchTerm>credit weighted average</uni:hasSearchTerm>
-    <uni:hasSearchTerm>semester grade point average</uni:hasSearchTerm>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#UniversityExit">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#PolicyConcern"/>
-    <rdfs:label>UniversityExit</rdfs:label>
-    <uni:hasKeyword>leave university</uni:hasKeyword>
-    <uni:hasKeyword>withdraw</uni:hasKeyword>
-    <uni:hasKeyword>exit policy</uni:hasKeyword>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#CounsellingConcern">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://example.org/unicare#SupportConcern"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#UniversityCounsellingService">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#SupportService"/>
-    <rdfs:label>UniversityCounsellingService</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#AcademicRegulations">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#GuidanceDocument"/>
-    <rdfs:label>AcademicRegulations</rdfs:label>
-    <uni:hasFileName>KDU_Degree_Regulations_2024.pdf.pdf</uni:hasFileName>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#ExaminationFailure">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#ExaminationConcern"/>
-    <rdfs:label>ExaminationFailure</rdfs:label>
-    <uni:relatedTo rdf:resource="https://example.org/unicare#RepeatExamination"/>
-    <uni:hasKeyword>fail an examination</uni:hasKeyword>
-    <uni:hasKeyword>fail a subject</uni:hasKeyword>
-    <uni:hasKeyword>failed a module</uni:hasKeyword>
-    <uni:hasKeyword>exam failure</uni:hasKeyword>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#supportedBy">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://example.org/unicare#StudentConcern"/>
-    <rdfs:range rdf:resource="https://example.org/unicare#GuidanceDocument"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#relatedTo">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://example.org/unicare#StudentConcern"/>
-    <rdfs:range rdf:resource="https://example.org/unicare#StudentConcern"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#CareerGuidance">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#CounsellingConcern"/>
-    <rdfs:label>CareerGuidance</rdfs:label>
-    <uni:hasKeyword>career guidance</uni:hasKeyword>
-    <uni:hasKeyword>career advice</uni:hasKeyword>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#StressConcern">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://example.org/unicare#WellbeingConcern"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#StudentSupportService">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#SupportService"/>
-    <rdfs:label>StudentSupportService</rdfs:label>
-  </rdf:Description>
   <rdf:Description rdf:about="https://example.org/unicare#SafetyConcern">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="https://example.org/unicare#SupportConcern"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#hasFileName">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="https://example.org/unicare#GuidanceDocument"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#ExaminationConcern">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://example.org/unicare#AcademicConcern"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#MedicalLeavePolicy">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#GuidanceDocument"/>
-    <rdfs:label>MedicalLeavePolicy</rdfs:label>
-    <uni:hasFileName>By_Laws-SicknessandMedical_Leave.pdf</uni:hasFileName>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#RaggingPolicy">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#GuidanceDocument"/>
-    <rdfs:label>RaggingPolicy</rdfs:label>
-    <uni:hasFileName>Policy-on-Prevention-of-Ragging-Bullying-Harassment-Discrimination.pdf</uni:hasFileName>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#requiresReferral">
+  <rdf:Description rdf:about="https://example.org/unicare#applicableConcern">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://example.org/unicare#StudentConcern"/>
-    <rdfs:range rdf:resource="https://example.org/unicare#SupportService"/>
+    <rdfs:domain rdf:resource="https://example.org/unicare#SupportResource"/>
+    <rdfs:range rdf:resource="https://example.org/unicare#StudentConcern"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://example.org/unicare#PolicyConcern">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="https://example.org/unicare#UniversityConcern"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#SupportService">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#StudentCounselling">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://example.org/unicare#CounsellingConcern"/>
-    <rdfs:label>StudentCounselling</rdfs:label>
-    <uni:requiresReferral rdf:resource="https://example.org/unicare#UniversityCounsellingService"/>
-    <uni:hasKeyword>counselling</uni:hasKeyword>
-    <uni:hasKeyword>counseling</uni:hasKeyword>
-    <uni:hasKeyword>counsellor</uni:hasKeyword>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#AdjustmentConcern">
+  <rdf:Description rdf:about="https://example.org/unicare#StressConcern">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="https://example.org/unicare#WellbeingConcern"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#DegreeConcern">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://example.org/unicare#AcademicConcern"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#SupportConcern">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://example.org/unicare#StudentConcern"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#GradingConcern">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://example.org/unicare#AcademicConcern"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://example.org/unicare#AdmissionConcern">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="https://example.org/unicare#UniversityConcern"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#StudentConcern">
+  <rdf:Description rdf:about="https://example.org/unicare#AdjustmentConcern">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/unicare#WellbeingConcern"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#WellbeingConcern">
+  <rdf:Description rdf:about="https://example.org/unicare#EmotionalConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/unicare#WellbeingConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#UniversityConcern">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="https://example.org/unicare#StudentConcern"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://example.org/unicare#GuidanceDocument">
+  <rdf:Description rdf:about="https://example.org/unicare#DegreeConcern">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/unicare#AcademicConcern"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/unicare#StudentConcern">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
   </rdf:Description>
 </rdf:RDF>

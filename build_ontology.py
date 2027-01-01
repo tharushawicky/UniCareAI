@@ -57,8 +57,18 @@ classes = {
     "CounsellingConcern": "SupportConcern",
     "SafetyConcern": "SupportConcern",
 
-    "GuidanceDocument": None,
-    "SupportService": None
+    "FinancialConcern": "StudentConcern",
+    "StudyConcern": "AcademicConcern",
+    "EmotionalConcern": "WellbeingConcern",
+
+    # A student asks about one or more concerns
+    "Student": None,
+
+    # Everything a concern can be directed to
+    "SupportResource": None,
+    "GuidanceDocument": "SupportResource",
+    "SupportService": "SupportResource",
+    "ReferralService": "SupportService"
 }
 
 
@@ -97,12 +107,23 @@ object_properties = {
 
     "requiresReferral": (
         "StudentConcern",
-        "SupportService"
+        "ReferralService"
     ),
 
-    "hasResource": (
+    "recommendsResource": (
         "StudentConcern",
-        "GuidanceDocument"
+        "SupportResource"
+    ),
+
+    "hasConcern": (
+        "Student",
+        "StudentConcern"
+    ),
+
+    # Reverse link from a resource to the concerns it covers
+    "applicableConcern": (
+        "SupportResource",
+        "StudentConcern"
     )
 }
 
@@ -128,7 +149,20 @@ data_properties = {
 
     "hasSearchTerm": "StudentConcern",
 
-    "hasFileName": "GuidanceDocument"
+    "hasFileName": "GuidanceDocument",
+
+    "resourceTitle": "SupportResource",
+
+    "description": "SupportResource",
+
+    "source": "SupportResource",
+
+    "eligibility": "SupportResource",
+
+    # "institutional" (KDU) or "general" (such as NHS advice)
+    "guidanceType": "GuidanceDocument",
+
+    "contactGuidance": "ReferralService"
 }
 
 
@@ -195,9 +229,30 @@ individuals = {
 
     "RaggingPolicy": "GuidanceDocument",
 
-    "UniversityCounsellingService": "SupportService",
+    "UniversityCounsellingService": "ReferralService",
 
-    "StudentSupportService": "SupportService"
+    "StudentSupportService": "ReferralService",
+
+    "FacultyAdvisingService": "ReferralService",
+
+    "FinancialDifficulty": "FinancialConcern",
+
+    "AcademicDifficulty": "StudyConcern",
+
+    "AcademicAdvising": "StudyConcern",
+
+    "EmotionalDistress": "EmotionalConcern",
+
+    "CareerPolicy": "GuidanceDocument",
+
+    "DayScholarHandbook": "GuidanceDocument",
+
+    "StudentServicesGuide": "GuidanceDocument",
+
+    "CounsellorDirectory": "GuidanceDocument",
+
+    # Fictional student, used only to illustrate hasConcern
+    "ExampleStudent": "Student"
 }
 
 
@@ -265,7 +320,7 @@ relationships = [
      "relatedTo", "TimeManagement"),
 
     ("ExaminationStress",
-     "hasResource", "StressGuidance"),
+     "recommendsResource", "StressGuidance"),
 
     ("UniversityAdjustment",
      "relatedTo", "StudentCounselling"),
@@ -299,7 +354,67 @@ relationships = [
 
     ("StudentCounselling",
      "requiresReferral",
-     "UniversityCounsellingService")
+     "UniversityCounsellingService"),
+
+    ("StudentCounselling",
+     "supportedBy", "StudentServicesGuide"),
+
+    ("StudentCounselling",
+     "recommendsResource", "CounsellorDirectory"),
+
+    ("UniversityAdjustment",
+     "recommendsResource", "StudentServicesGuide"),
+
+    ("UniversityAdjustment",
+     "requiresReferral", "UniversityCounsellingService"),
+
+    ("EmotionalDistress",
+     "recommendsResource", "StudentServicesGuide"),
+
+    ("EmotionalDistress",
+     "recommendsResource", "StressGuidance"),
+
+    ("EmotionalDistress",
+     "requiresReferral", "UniversityCounsellingService"),
+
+    ("EmotionalDistress",
+     "relatedTo", "StudentCounselling"),
+
+    ("ExaminationStress",
+     "requiresReferral", "UniversityCounsellingService"),
+
+    ("TimeManagement",
+     "recommendsResource", "StressGuidance"),
+
+    ("AcademicDifficulty",
+     "recommendsResource", "StressGuidance"),
+
+    ("AcademicDifficulty",
+     "relatedTo", "TimeManagement"),
+
+    ("AcademicDifficulty",
+     "requiresReferral", "FacultyAdvisingService"),
+
+    ("AcademicAdvising",
+     "supportedBy", "DayScholarHandbook"),
+
+    ("AcademicAdvising",
+     "requiresReferral", "FacultyAdvisingService"),
+
+    ("FinancialDifficulty",
+     "supportedBy", "DayScholarHandbook"),
+
+    ("FinancialDifficulty",
+     "requiresReferral", "FacultyAdvisingService"),
+
+    ("CareerGuidance",
+     "supportedBy", "CareerPolicy"),
+
+    ("ExampleStudent",
+     "hasConcern", "ExaminationStress"),
+
+    ("ExampleStudent",
+     "hasConcern", "RepeatExamination")
 ]
 
 
@@ -310,6 +425,17 @@ for subject, predicate, obj in relationships:
         UNI[predicate],
         UNI[obj]
     ))
+
+    # Store the reverse link so resources can be queried by concern
+    if predicate in {
+        "supportedBy", "recommendsResource", "requiresReferral"
+    }:
+
+        g.add((
+            UNI[obj],
+            UNI.applicableConcern,
+            UNI[subject]
+        ))
 
 
 # ---------------------------------
@@ -400,7 +526,49 @@ keywords = {
     "UniversityAdjustment": [
         "homesick",
         "university adjustment",
-        "adjust to university"
+        "adjust to university",
+        "adjusting to university",
+        "adjust to campus",
+        "settling in",
+        "miss my family",
+        "miss home",
+        "making friends",
+        "make friends",
+        "new to university"
+    ],
+
+    "EmotionalDistress": [
+        "lonely", "loneliness", "sad", "depressed",
+        "depression", "anxious", "anxiety", "hopeless",
+        "overwhelmed", "feeling down", "burnt out",
+        "burned out", "burnout", "stressed", "mental health",
+        "no friends", "panic attacks", "panic attack"
+    ],
+
+    "AcademicDifficulty": [
+        "study help", "failing my modules",
+        "failing my subjects", "falling behind",
+        "academic difficulties", "academic difficulty",
+        "struggling with my studies",
+        "struggling with studies",
+        "struggling with my modules",
+        "study plan", "study planning", "study tips",
+        "difficult to study", "can't concentrate",
+        "cannot understand lectures"
+    ],
+
+    "AcademicAdvising": [
+        "academic advisor", "academic adviser",
+        "academic advising", "mentor", "mentoring",
+        "course coordinator"
+    ],
+
+    "FinancialDifficulty": [
+        "financial", "tuition fee", "tuition fees",
+        "course fee", "course fees", "pay my fees",
+        "can't afford", "cannot afford", "bank loan",
+        "student loan", "scholarship", "scholarships",
+        "bursary", "money problems"
     ],
 
     "AdmissionRequirements": [
@@ -518,6 +686,44 @@ search_terms = {
         "exam preparation",
         "revision strategies",
         "stress management"
+    ],
+
+    "StudentCounselling": [
+        "trained counsellors",
+        "schedule a consultation"
+    ],
+
+    "UniversityAdjustment": [
+        "difficulties adjusting",
+        "schedule a consultation"
+    ],
+
+    "EmotionalDistress": [
+        "trained counsellors",
+        "talk to someone you trust"
+    ],
+
+    "TimeManagement": [
+        "revision schedule",
+        "manageable chunks"
+    ],
+
+    "AcademicDifficulty": [
+        "revision tips",
+        "find a revision style"
+    ],
+
+    "AcademicAdvising": [
+        "counseling mentoring",
+        "course coordinator",
+        "mentor and mentee"
+    ],
+
+    "FinancialDifficulty": [
+        "bank loan facilities",
+        "financial matters",
+        "solution for their grievances",
+        "failing to pay the course fee"
     ]
 }
 
@@ -552,7 +758,19 @@ documents = {
         "POLICY-ON-ACADEMIC-HONESTRY-INTEGRITY.pdf",
 
     "RaggingPolicy":
-        "Policy-on-Prevention-of-Ragging-Bullying-Harassment-Discrimination.pdf"
+        "Policy-on-Prevention-of-Ragging-Bullying-Harassment-Discrimination.pdf",
+
+    "CareerPolicy":
+        "POLICY-ON-CAREER-GUIDENCE.pdf",
+
+    "DayScholarHandbook":
+        "Dayscholarhandbook09.08.2021.pdf",
+
+    "StudentServicesGuide":
+        "KDU_Student_Services.pdf",
+
+    "CounsellorDirectory":
+        "KDU_Counselling_Services.pdf"
 }
 
 
@@ -563,6 +781,125 @@ for document, filename in documents.items():
         UNI.hasFileName,
         Literal(filename)
     ))
+
+
+# Title, description, source, eligibility and guidance type.
+# Eligibility is stated only as far as the source supports it.
+KDU = "General Sir John Kotelawala Defence University"
+
+CONFIRM = "KDU students. Confirm programme rules with your faculty."
+
+resource_details = {
+
+    "AcademicRegulations": (
+        "KDU Degree Regulations 2024",
+        "Rules for examinations, grades, GPA and degree classes.",
+        KDU, CONFIRM, "institutional"),
+
+    "MedicalLeavePolicy": (
+        "By-Laws on Sickness and Medical Leave",
+        "How to report sickness and submit medical certificates.",
+        KDU, CONFIRM, "institutional"),
+
+    "StressGuidance": (
+        "Tips on preparing for exams",
+        "Revision, exam-day and stress advice.",
+        "NHS (United Kingdom)",
+        "General advice for any student. Not a KDU rule.",
+        "general"),
+
+    "AcademicIntegrityPolicy": (
+        "Policy on Academic Honesty and Integrity",
+        "Defines academic misconduct and expected conduct.",
+        KDU, CONFIRM, "institutional"),
+
+    "RaggingPolicy": (
+        "Policy on Prevention of Ragging, Bullying, "
+        "Harassment and Discrimination",
+        "Prohibited conduct, reporting and support for victims.",
+        KDU, "KDU day scholars, officer cadets and staff.",
+        "institutional"),
+
+    "CareerPolicy": (
+        "Policy on Career Guidance",
+        "Career counselling, education and workshops.",
+        KDU, "KDU students.", "institutional"),
+
+    "DayScholarHandbook": (
+        "Day Scholar Handbook (2021)",
+        "Course fees, mentoring and rules for day scholars.",
+        KDU, "KDU day scholars.", "institutional"),
+
+    "StudentServicesGuide": (
+        "KDU Student Services and Facilities",
+        "Counselling, careers, medical and campus services.",
+        "https://kdu.ac.lk/facilities-for-students/",
+        "KDU students. Services vary by campus.",
+        "institutional"),
+
+    "CounsellorDirectory": (
+        "KDU Counsellor Details",
+        "University counsellors and Faculty of Computing "
+        "counsellors.",
+        "https://foc.kdu.ac.lk/counsellors-details/",
+        "KDU students. The faculty counsellors listed are for "
+        "the Faculty of Computing.",
+        "institutional")
+}
+
+
+for name, details in resource_details.items():
+
+    for prop, value in zip(
+        ("resourceTitle", "description", "source",
+         "eligibility", "guidanceType"),
+        details
+    ):
+
+        g.add((UNI[name], UNI[prop], Literal(value)))
+
+
+service_details = {
+
+    "UniversityCounsellingService": (
+        "University Counselling Service",
+        "Trained counsellors support students with study, "
+        "relationship or adjustment difficulties.",
+        "https://kdu.ac.lk/facilities-for-students/",
+        "KDU students.",
+        "Ask me \u201cHow do I contact a KDU counsellor?\u201d "
+        "for the listed contacts."),
+
+    "StudentSupportService": (
+        "KDU reporting channels",
+        "Confidential reporting channels for ragging, bullying "
+        "and harassment.",
+        "Policy on Prevention of Ragging, Bullying, "
+        "Harassment and Discrimination",
+        "KDU day scholars, officer cadets and staff.",
+        "The policy names your Troop or Squadron Commander, HOD, "
+        "Dean and \u201cTalk to VC\u201d."),
+
+    "FacultyAdvisingService": (
+        "Course Coordinator, HOD or Dean",
+        "Confidential consultation about a student's "
+        "difficulties or grievances.",
+        "Day Scholar Handbook (2021), paragraphs 89 to 91",
+        "KDU day scholars.",
+        "Start with your Course Coordinator or Squadron "
+        "Commander, then your HOD or Dean.")
+}
+
+
+for name, details in service_details.items():
+
+    for prop, value in zip(
+        ("resourceTitle", "description", "source",
+         "eligibility", "contactGuidance"),
+        details
+    ):
+
+        g.add((UNI[name], UNI[prop], Literal(value)))
 
 
 # ---------------------------------

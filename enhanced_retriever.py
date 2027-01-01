@@ -7,6 +7,7 @@ from retriever import (
 
 from ontology_handler import (
     analyze_query,
+    get_concept_classes,
     get_search_terms
 )
 
@@ -450,7 +451,34 @@ def select_faculty_documents(
 
 
 # Topic-specific terms supplement the ontology without rebuilding Chroma.
+# Concerns whose evidence should come only from the documents the
+# ontology links to them. A general search for "homesick" otherwise
+# returns unrelated conduct rules from the handbooks.
+FOCUS_CLASSES = {
+    "WellbeingConcern", "FinancialConcern",
+    "StudyConcern", "CounsellingConcern"
+}
+
+
+def focus_sources(concepts, analysis):
+
+    if not concepts or not analysis.get("direct_documents"):
+
+        return None
+
+    if all(
+        get_concept_classes(concept) & FOCUS_CLASSES
+        for concept in concepts
+    ):
+
+        return analysis["direct_documents"]
+
+    return None
+
+
 PROFILES = {
+    "counselling": ("counselling_services", ["counsellor",
+        "clinical psychologist", "consultant psychologist"]),
     "report": ("ragging", ["reporting channels", "reporting hotline", "hotlines",
         "report to", "reported to", "complaints can", "lodge a complaint",
         "talk to vc", "reporting mechanism", "submit a complaint", "reporting incidents"]),
@@ -478,6 +506,10 @@ def profile_for(question, concepts, repeat):
     if ("Ragging" in concepts or "ragging" in q) and re.search(
             r"\b(report\w*|complain\w*|contact|tell|notify|inform|hotline)\b", q):
         return "report"
+    if "StudentCounselling" in concepts and re.search(
+            r"\b(contacts?|phone|call|email|numbers?|who|reach|details|"
+            r"appointment|book|talk to|speak to|see a)\b", q):
+        return "counselling"
     if "CareerGuidance" in concepts and not re.search(r"\b(staff|director|duties|committee)\b", q):
         return "career"
     if "MedicalLeave" in concepts:
@@ -653,6 +685,14 @@ def enhanced_retrieve(question, top_k=TOP_K):
         search_terms
     )
 
+    # Ontology-based filter for wellbeing, study and money concerns
+    sources = (
+        focus_sources(concepts, analysis)
+        if profile in (None, "counselling") else None
+    )
+
+    analysis["focused_sources"] = sources or []
+
 
     # ----------------------------------------------
     # Step 6: Original semantic search
@@ -662,7 +702,9 @@ def enhanced_retrieve(question, top_k=TOP_K):
 
         question,
 
-        top_k=CANDIDATE_COUNT
+        top_k=CANDIDATE_COUNT,
+
+        sources=sources
     )
 
 
@@ -678,7 +720,9 @@ def enhanced_retrieve(question, top_k=TOP_K):
 
             expanded_query,
 
-            top_k=CANDIDATE_COUNT
+            top_k=CANDIDATE_COUNT,
+
+            sources=sources
         )
 
 
@@ -689,6 +733,13 @@ def enhanced_retrieve(question, top_k=TOP_K):
     keyword_results = keyword_search(
         search_terms
     )
+
+    if sources:
+
+        keyword_results = [
+            document for document in keyword_results
+            if document["source"] in sources
+        ]
 
 
     # ----------------------------------------------
@@ -785,6 +836,8 @@ def enhanced_retrieve(question, top_k=TOP_K):
     # ----------------------------------------------
 
     analysis["scope_status"] = (
+        "Limited to ontology-recommended documents"
+        if sources else
         "Standard ontology-enhanced retrieval"
     )
 

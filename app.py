@@ -522,7 +522,7 @@ def render_sidebar() -> None:
 
 def render_safety_response(category: str, response_text: str) -> None:
     """Display safety-blocked responses with appropriate tone and no empty panels."""
-    if category == "High-risk concern":
+    if category in ("High-risk concern", "Sensitive disclosure"):
         st.warning(
             response_text,
             title="Immediate support is available",
@@ -662,7 +662,7 @@ def render_assistant_result(result: dict, msg_id: str) -> None:
     documents = result.get("documents") or []
     safety_category = analysis.get("safety_category")
 
-    if safety_category in ("High-risk concern", "Privacy protection", "Out of scope"):
+    if safety_category in ("High-risk concern", "Sensitive disclosure", "Privacy protection", "Out of scope"):
         render_safety_response(safety_category, answer)
         return
 
@@ -800,7 +800,7 @@ def render_chat_page() -> None:
     # 3. Handle cases where enhanced_rag itself returned a safety block
     analysis = result.get("analysis") if isinstance(result, dict) else {}
     safety_category = (analysis or {}).get("safety_category")
-    if safety_category in ("High-risk concern", "Privacy protection", "Out of scope"):
+    if safety_category in ("High-risk concern", "Sensitive disclosure", "Privacy protection", "Out of scope"):
         with st.container(key=f"amsg_blocked_{uuid.uuid4().hex}"):
             with st.chat_message("assistant", avatar=":material/school:"):
                 render_safety_response(

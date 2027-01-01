@@ -127,7 +127,7 @@ def get_documents(concept):
     WHERE {
 
         ?concept
-            (uni:supportedBy|uni:hasResource)
+            (uni:supportedBy|uni:recommendsResource)
             ?document .
 
         ?document uni:hasFileName ?filename .
@@ -172,6 +172,71 @@ def get_referrals(concept):
     })
 
 
+# Describe a referral service using its ontology properties
+def get_service_details(service):
+
+    query = """
+    PREFIX uni: <https://example.org/unicare#>
+
+    SELECT ?title ?description ?source ?contact
+    WHERE {
+        ?service uni:resourceTitle ?title ;
+                 uni:description ?description ;
+                 uni:source ?source ;
+                 uni:contactGuidance ?contact .
+    }
+    """
+
+    for row in graph.query(
+        query, initBindings={"service": UNI[service]}
+    ):
+
+        return {
+            "title": str(row.title),
+            "description": str(row.description),
+            "source": str(row.source),
+            "contact": str(row.contact)
+        }
+
+    return None
+
+
+# Follow rdfs:subClassOf upwards, so ExaminationStress is
+# recognised as a WellbeingConcern through StressConcern
+def get_concept_classes(concept):
+
+    query = """
+    PREFIX uni: <https://example.org/unicare#>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+    SELECT DISTINCT ?class
+    WHERE { ?concept a/rdfs:subClassOf* ?class . }
+    """
+
+    return {
+        get_name(row["class"])
+        for row in graph.query(
+            query, initBindings={"concept": UNI[concept]}
+        )
+    }
+
+
+# Files holding general advice instead of KDU information
+def get_general_guidance_files():
+
+    query = """
+    PREFIX uni: <https://example.org/unicare#>
+
+    SELECT ?filename
+    WHERE {
+        ?document uni:guidanceType "general" ;
+                  uni:hasFileName ?filename .
+    }
+    """
+
+    return {str(row.filename) for row in graph.query(query)}
+
+
 # 6. Combine ontology information
 def analyze_query(question):
 
@@ -181,6 +246,8 @@ def analyze_query(question):
     search_terms = set()
     documents = set()
     referrals = set()
+    concern_classes = set()
+    direct_documents = set()
 
     # Process directly detected concepts
     for concept in concepts:
@@ -200,6 +267,12 @@ def analyze_query(question):
         referrals.update(
             get_referrals(concept)
         )
+
+        concern_classes.update(
+            get_concept_classes(concept)
+        )
+
+    direct_documents.update(documents)
 
     # Remove already detected concepts
     related_concepts.difference_update(concepts)
@@ -234,6 +307,12 @@ def analyze_query(question):
 
         "recommended_documents":
             sorted(documents),
+
+        "direct_documents":
+            sorted(direct_documents),
+
+        "concern_classes":
+            sorted(concern_classes),
 
         "referral_services":
             sorted(referrals),

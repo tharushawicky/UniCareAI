@@ -9,12 +9,6 @@ uni:AdmissionRequirements a owl:NamedIndividual,
     uni:hasKeyword "admission",
         "entry requirements" .
 
-uni:CareerGuidance a owl:NamedIndividual,
-        uni:CounsellingConcern ;
-    rdfs:label "CareerGuidance" ;
-    uni:hasKeyword "career advice",
-        "career guidance" .
-
 uni:ExaminationFailure a owl:NamedIndividual,
         uni:ExaminationConcern ;
     rdfs:label "ExaminationFailure" ;
@@ -24,29 +18,11 @@ uni:ExaminationFailure a owl:NamedIndividual,
         "failed a module" ;
     uni:relatedTo uni:RepeatExamination .
 
-uni:ExaminationStress a owl:NamedIndividual,
-        uni:StressConcern ;
-    rdfs:label "ExaminationStress" ;
-    uni:hasKeyword "afraid of exams",
-        "exam anxiety",
-        "exam fear",
-        "exam pressure",
-        "exam stress",
-        "exam tension",
-        "examination stress",
-        "nervous about exams",
-        "overwhelmed by exams",
-        "scared of exams",
-        "stress about exam",
-        "stress about exams",
-        "stressed about exam",
-        "stressed about exams",
-        "worried about exams" ;
-    uni:hasResource uni:StressGuidance ;
-    uni:hasSearchTerm "exam preparation",
-        "revision strategies",
-        "stress management" ;
-    uni:relatedTo uni:TimeManagement .
+uni:ExampleStudent a owl:NamedIndividual,
+        uni:Student ;
+    rdfs:label "ExampleStudent" ;
+    uni:hasConcern uni:ExaminationStress,
+        uni:RepeatExamination .
 
 uni:FirstClassEligibility a owl:NamedIndividual,
         uni:DegreeConcern ;
@@ -63,23 +39,8 @@ uni:FirstClassEligibility a owl:NamedIndividual,
     uni:relatedTo uni:DegreeClassification,
         uni:GPACalculation .
 
-uni:Harassment a owl:NamedIndividual,
-        uni:SafetyConcern ;
-    rdfs:label "Harassment" ;
-    uni:hasKeyword "harassment",
-        "intimidation" ;
-    uni:requiresReferral uni:StudentSupportService .
-
 uni:UniCareOntology a owl:Ontology ;
     rdfs:label "UniCare Student Support Ontology" .
-
-uni:UniversityAdjustment a owl:NamedIndividual,
-        uni:AdjustmentConcern ;
-    rdfs:label "UniversityAdjustment" ;
-    uni:hasKeyword "adjust to university",
-        "homesick",
-        "university adjustment" ;
-    uni:relatedTo uni:StudentCounselling .
 
 uni:UniversityPolicies a owl:NamedIndividual,
         uni:PolicyConcern ;
@@ -107,6 +68,30 @@ uni:UniversityPolicies a owl:NamedIndividual,
         uni:RepeatExamination,
         uni:UniversityExit .
 
+uni:applicableConcern a owl:ObjectProperty ;
+    rdfs:domain uni:SupportResource ;
+    rdfs:range uni:StudentConcern .
+
+uni:contactGuidance a owl:DatatypeProperty ;
+    rdfs:domain uni:ReferralService ;
+    rdfs:range xsd:string .
+
+uni:description a owl:DatatypeProperty ;
+    rdfs:domain uni:SupportResource ;
+    rdfs:range xsd:string .
+
+uni:eligibility a owl:DatatypeProperty ;
+    rdfs:domain uni:SupportResource ;
+    rdfs:range xsd:string .
+
+uni:guidanceType a owl:DatatypeProperty ;
+    rdfs:domain uni:GuidanceDocument ;
+    rdfs:range xsd:string .
+
+uni:hasConcern a owl:ObjectProperty ;
+    rdfs:domain uni:Student ;
+    rdfs:range uni:StudentConcern .
+
 uni:hasFileName a owl:DatatypeProperty ;
     rdfs:domain uni:GuidanceDocument ;
     rdfs:range xsd:string .
@@ -115,13 +100,13 @@ uni:hasKeyword a owl:DatatypeProperty ;
     rdfs:domain uni:StudentConcern ;
     rdfs:range xsd:string .
 
-uni:hasResource a owl:ObjectProperty ;
-    rdfs:domain uni:StudentConcern ;
-    rdfs:range uni:GuidanceDocument .
-
 uni:hasSearchTerm a owl:DatatypeProperty ;
     rdfs:domain uni:StudentConcern ;
     rdfs:range xsd:string .
+
+uni:recommendsResource a owl:ObjectProperty ;
+    rdfs:domain uni:StudentConcern ;
+    rdfs:range uni:SupportResource .
 
 uni:relatedTo a owl:ObjectProperty ;
     rdfs:domain uni:StudentConcern ;
@@ -129,7 +114,15 @@ uni:relatedTo a owl:ObjectProperty ;
 
 uni:requiresReferral a owl:ObjectProperty ;
     rdfs:domain uni:StudentConcern ;
-    rdfs:range uni:SupportService .
+    rdfs:range uni:ReferralService .
+
+uni:resourceTitle a owl:DatatypeProperty ;
+    rdfs:domain uni:SupportResource ;
+    rdfs:range xsd:string .
+
+uni:source a owl:DatatypeProperty ;
+    rdfs:domain uni:SupportResource ;
+    rdfs:range xsd:string .
 
 uni:supportedBy a owl:ObjectProperty ;
     rdfs:domain uni:StudentConcern ;
@@ -138,7 +131,140 @@ uni:supportedBy a owl:ObjectProperty ;
 uni:AcademicIntegrityPolicy a owl:NamedIndividual,
         uni:GuidanceDocument ;
     rdfs:label "AcademicIntegrityPolicy" ;
-    uni:hasFileName "POLICY-ON-ACADEMIC-HONESTRY-INTEGRITY.pdf" .
+    uni:applicableConcern uni:AcademicMisconduct ;
+    uni:description "Defines academic misconduct and expected conduct." ;
+    uni:eligibility "KDU students. Confirm programme rules with your faculty." ;
+    uni:guidanceType "institutional" ;
+    uni:hasFileName "POLICY-ON-ACADEMIC-HONESTRY-INTEGRITY.pdf" ;
+    uni:resourceTitle "Policy on Academic Honesty and Integrity" ;
+    uni:source "General Sir John Kotelawala Defence University" .
+
+uni:AdjustmentConcern a owl:Class ;
+    rdfs:subClassOf uni:WellbeingConcern .
+
+uni:AdmissionConcern a owl:Class ;
+    rdfs:subClassOf uni:UniversityConcern .
+
+uni:CareerGuidance a owl:NamedIndividual,
+        uni:CounsellingConcern ;
+    rdfs:label "CareerGuidance" ;
+    uni:hasKeyword "career advice",
+        "career guidance" ;
+    uni:supportedBy uni:CareerPolicy .
+
+uni:CareerPolicy a owl:NamedIndividual,
+        uni:GuidanceDocument ;
+    rdfs:label "CareerPolicy" ;
+    uni:applicableConcern uni:CareerGuidance ;
+    uni:description "Career counselling, education and workshops." ;
+    uni:eligibility "KDU students." ;
+    uni:guidanceType "institutional" ;
+    uni:hasFileName "POLICY-ON-CAREER-GUIDENCE.pdf" ;
+    uni:resourceTitle "Policy on Career Guidance" ;
+    uni:source "General Sir John Kotelawala Defence University" .
+
+uni:CounsellorDirectory a owl:NamedIndividual,
+        uni:GuidanceDocument ;
+    rdfs:label "CounsellorDirectory" ;
+    uni:applicableConcern uni:StudentCounselling ;
+    uni:description "University counsellors and Faculty of Computing counsellors." ;
+    uni:eligibility "KDU students. The faculty counsellors listed are for the Faculty of Computing." ;
+    uni:guidanceType "institutional" ;
+    uni:hasFileName "KDU_Counselling_Services.pdf" ;
+    uni:resourceTitle "KDU Counsellor Details" ;
+    uni:source "https://foc.kdu.ac.lk/counsellors-details/" .
+
+uni:EmotionalConcern a owl:Class ;
+    rdfs:subClassOf uni:WellbeingConcern .
+
+uni:FinancialConcern a owl:Class ;
+    rdfs:subClassOf uni:StudentConcern .
+
+uni:GradeRestriction a owl:NamedIndividual,
+        uni:GradingConcern ;
+    rdfs:label "GradeRestriction" ;
+    uni:hasKeyword "grade restriction",
+        "maximum grade" ;
+    uni:hasSearchTerm "grade limitations",
+        "maximum grade" .
+
+uni:Harassment a owl:NamedIndividual,
+        uni:SafetyConcern ;
+    rdfs:label "Harassment" ;
+    uni:hasKeyword "harassment",
+        "intimidation" ;
+    uni:requiresReferral uni:StudentSupportService .
+
+uni:MedicalLeavePolicy a owl:NamedIndividual,
+        uni:GuidanceDocument ;
+    rdfs:label "MedicalLeavePolicy" ;
+    uni:applicableConcern uni:MedicalLeave ;
+    uni:description "How to report sickness and submit medical certificates." ;
+    uni:eligibility "KDU students. Confirm programme rules with your faculty." ;
+    uni:guidanceType "institutional" ;
+    uni:hasFileName "By_Laws-SicknessandMedical_Leave.pdf" ;
+    uni:resourceTitle "By-Laws on Sickness and Medical Leave" ;
+    uni:source "General Sir John Kotelawala Defence University" .
+
+uni:RaggingPolicy a owl:NamedIndividual,
+        uni:GuidanceDocument ;
+    rdfs:label "RaggingPolicy" ;
+    uni:applicableConcern uni:Ragging ;
+    uni:description "Prohibited conduct, reporting and support for victims." ;
+    uni:eligibility "KDU day scholars, officer cadets and staff." ;
+    uni:guidanceType "institutional" ;
+    uni:hasFileName "Policy-on-Prevention-of-Ragging-Bullying-Harassment-Discrimination.pdf" ;
+    uni:resourceTitle "Policy on Prevention of Ragging, Bullying, Harassment and Discrimination" ;
+    uni:source "General Sir John Kotelawala Defence University" .
+
+uni:SupportService a owl:Class ;
+    rdfs:subClassOf uni:SupportResource .
+
+uni:UniversityExit a owl:NamedIndividual,
+        uni:PolicyConcern ;
+    rdfs:label "UniversityExit" ;
+    uni:hasKeyword "exit policy",
+        "leave university",
+        "withdraw" .
+
+uni:AcademicAdvising a owl:NamedIndividual,
+        uni:StudyConcern ;
+    rdfs:label "AcademicAdvising" ;
+    uni:hasKeyword "academic adviser",
+        "academic advising",
+        "academic advisor",
+        "course coordinator",
+        "mentor",
+        "mentoring" ;
+    uni:hasSearchTerm "counseling mentoring",
+        "course coordinator",
+        "mentor and mentee" ;
+    uni:requiresReferral uni:FacultyAdvisingService ;
+    uni:supportedBy uni:DayScholarHandbook .
+
+uni:AcademicDifficulty a owl:NamedIndividual,
+        uni:StudyConcern ;
+    rdfs:label "AcademicDifficulty" ;
+    uni:hasKeyword "academic difficulties",
+        "academic difficulty",
+        "can't concentrate",
+        "cannot understand lectures",
+        "difficult to study",
+        "failing my modules",
+        "failing my subjects",
+        "falling behind",
+        "struggling with my modules",
+        "struggling with my studies",
+        "struggling with studies",
+        "study help",
+        "study plan",
+        "study planning",
+        "study tips" ;
+    uni:hasSearchTerm "find a revision style",
+        "revision tips" ;
+    uni:recommendsResource uni:StressGuidance ;
+    uni:relatedTo uni:TimeManagement ;
+    uni:requiresReferral uni:FacultyAdvisingService .
 
 uni:AcademicMisconduct a owl:NamedIndividual,
         uni:PolicyConcern ;
@@ -148,19 +274,50 @@ uni:AcademicMisconduct a owl:NamedIndividual,
         "plagiarism" ;
     uni:supportedBy uni:AcademicIntegrityPolicy .
 
-uni:AdjustmentConcern a owl:Class ;
-    rdfs:subClassOf uni:WellbeingConcern .
+uni:CounsellingConcern a owl:Class ;
+    rdfs:subClassOf uni:SupportConcern .
 
-uni:AdmissionConcern a owl:Class ;
-    rdfs:subClassOf uni:UniversityConcern .
+uni:DayScholarHandbook a owl:NamedIndividual,
+        uni:GuidanceDocument ;
+    rdfs:label "DayScholarHandbook" ;
+    uni:applicableConcern uni:AcademicAdvising,
+        uni:FinancialDifficulty ;
+    uni:description "Course fees, mentoring and rules for day scholars." ;
+    uni:eligibility "KDU day scholars." ;
+    uni:guidanceType "institutional" ;
+    uni:hasFileName "Dayscholarhandbook09.08.2021.pdf" ;
+    uni:resourceTitle "Day Scholar Handbook (2021)" ;
+    uni:source "General Sir John Kotelawala Defence University" .
 
-uni:GradeRestriction a owl:NamedIndividual,
-        uni:GradingConcern ;
-    rdfs:label "GradeRestriction" ;
-    uni:hasKeyword "grade restriction",
-        "maximum grade" ;
-    uni:hasSearchTerm "grade limitations",
-        "maximum grade" .
+uni:DegreeConcern a owl:Class ;
+    rdfs:subClassOf uni:AcademicConcern .
+
+uni:FinancialDifficulty a owl:NamedIndividual,
+        uni:FinancialConcern ;
+    rdfs:label "FinancialDifficulty" ;
+    uni:hasKeyword "bank loan",
+        "bursary",
+        "can't afford",
+        "cannot afford",
+        "course fee",
+        "course fees",
+        "financial",
+        "money problems",
+        "pay my fees",
+        "scholarship",
+        "scholarships",
+        "student loan",
+        "tuition fee",
+        "tuition fees" ;
+    uni:hasSearchTerm "bank loan facilities",
+        "failing to pay the course fee",
+        "financial matters",
+        "solution for their grievances" ;
+    uni:requiresReferral uni:FacultyAdvisingService ;
+    uni:supportedBy uni:DayScholarHandbook .
+
+uni:GradingConcern a owl:Class ;
+    rdfs:subClassOf uni:AcademicConcern .
 
 uni:MedicalLeave a owl:NamedIndividual,
         uni:ExaminationConcern ;
@@ -172,60 +329,134 @@ uni:MedicalLeave a owl:NamedIndividual,
         "medical certificate" ;
     uni:supportedBy uni:MedicalLeavePolicy .
 
-uni:MedicalLeavePolicy a owl:NamedIndividual,
-        uni:GuidanceDocument ;
-    rdfs:label "MedicalLeavePolicy" ;
-    uni:hasFileName "By_Laws-SicknessandMedical_Leave.pdf" .
-
-uni:Ragging a owl:NamedIndividual,
-        uni:SafetyConcern ;
-    rdfs:label "Ragging" ;
-    uni:hasKeyword "bullying",
-        "ragging" ;
-    uni:requiresReferral uni:StudentSupportService ;
-    uni:supportedBy uni:RaggingPolicy .
-
-uni:RaggingPolicy a owl:NamedIndividual,
-        uni:GuidanceDocument ;
-    rdfs:label "RaggingPolicy" ;
-    uni:hasFileName "Policy-on-Prevention-of-Ragging-Bullying-Harassment-Discrimination.pdf" .
-
-uni:StressGuidance a owl:NamedIndividual,
-        uni:GuidanceDocument ;
-    rdfs:label "StressGuidance" ;
-    uni:hasFileName "Exam_Stress_Guidance_NHS.pdf" .
-
-uni:StudentCounselling a owl:NamedIndividual,
-        uni:CounsellingConcern ;
-    rdfs:label "StudentCounselling" ;
-    uni:hasKeyword "counseling",
-        "counselling",
-        "counsellor" ;
-    uni:requiresReferral uni:UniversityCounsellingService .
-
-uni:TimeManagement a owl:NamedIndividual,
-        uni:StressConcern ;
-    rdfs:label "TimeManagement" ;
-    uni:hasKeyword "study schedule",
-        "study timetable",
-        "time management" .
-
-uni:UniversityCounsellingService a owl:NamedIndividual,
-        uni:SupportService ;
-    rdfs:label "UniversityCounsellingService" .
-
-uni:UniversityExit a owl:NamedIndividual,
-        uni:PolicyConcern ;
-    rdfs:label "UniversityExit" ;
-    uni:hasKeyword "exit policy",
-        "leave university",
-        "withdraw" .
-
-uni:CounsellingConcern a owl:Class ;
+uni:SafetyConcern a owl:Class ;
     rdfs:subClassOf uni:SupportConcern .
 
-uni:DegreeConcern a owl:Class ;
+uni:StressConcern a owl:Class ;
+    rdfs:subClassOf uni:WellbeingConcern .
+
+uni:Student a owl:Class .
+
+uni:StudentSupportService a owl:NamedIndividual,
+        uni:ReferralService ;
+    rdfs:label "StudentSupportService" ;
+    uni:applicableConcern uni:Harassment,
+        uni:Ragging ;
+    uni:contactGuidance "The policy names your Troop or Squadron Commander, HOD, Dean and “Talk to VC”." ;
+    uni:description "Confidential reporting channels for ragging, bullying and harassment." ;
+    uni:eligibility "KDU day scholars, officer cadets and staff." ;
+    uni:resourceTitle "KDU reporting channels" ;
+    uni:source "Policy on Prevention of Ragging, Bullying, Harassment and Discrimination" .
+
+uni:StudyConcern a owl:Class ;
     rdfs:subClassOf uni:AcademicConcern .
+
+uni:SupportConcern a owl:Class ;
+    rdfs:subClassOf uni:StudentConcern .
+
+uni:UniversityAdjustment a owl:NamedIndividual,
+        uni:AdjustmentConcern ;
+    rdfs:label "UniversityAdjustment" ;
+    uni:hasKeyword "adjust to campus",
+        "adjust to university",
+        "adjusting to university",
+        "homesick",
+        "make friends",
+        "making friends",
+        "miss home",
+        "miss my family",
+        "new to university",
+        "settling in",
+        "university adjustment" ;
+    uni:hasSearchTerm "difficulties adjusting",
+        "schedule a consultation" ;
+    uni:recommendsResource uni:StudentServicesGuide ;
+    uni:relatedTo uni:StudentCounselling ;
+    uni:requiresReferral uni:UniversityCounsellingService .
+
+uni:UniversityConcern a owl:Class ;
+    rdfs:subClassOf uni:StudentConcern .
+
+uni:AcademicRegulations a owl:NamedIndividual,
+        uni:GuidanceDocument ;
+    rdfs:label "AcademicRegulations" ;
+    uni:applicableConcern uni:DegreeClassification,
+        uni:GPACalculation,
+        uni:RepeatExamination ;
+    uni:description "Rules for examinations, grades, GPA and degree classes." ;
+    uni:eligibility "KDU students. Confirm programme rules with your faculty." ;
+    uni:guidanceType "institutional" ;
+    uni:hasFileName "KDU_Degree_Regulations_2024.pdf.pdf" ;
+    uni:resourceTitle "KDU Degree Regulations 2024" ;
+    uni:source "General Sir John Kotelawala Defence University" .
+
+uni:EmotionalDistress a owl:NamedIndividual,
+        uni:EmotionalConcern ;
+    rdfs:label "EmotionalDistress" ;
+    uni:hasKeyword "anxiety",
+        "anxious",
+        "burned out",
+        "burnout",
+        "burnt out",
+        "depressed",
+        "depression",
+        "feeling down",
+        "hopeless",
+        "loneliness",
+        "lonely",
+        "mental health",
+        "no friends",
+        "overwhelmed",
+        "panic attack",
+        "panic attacks",
+        "sad",
+        "stressed" ;
+    uni:hasSearchTerm "talk to someone you trust",
+        "trained counsellors" ;
+    uni:recommendsResource uni:StressGuidance,
+        uni:StudentServicesGuide ;
+    uni:relatedTo uni:StudentCounselling ;
+    uni:requiresReferral uni:UniversityCounsellingService .
+
+uni:ExaminationConcern a owl:Class ;
+    rdfs:subClassOf uni:AcademicConcern .
+
+uni:ExaminationStress a owl:NamedIndividual,
+        uni:StressConcern ;
+    rdfs:label "ExaminationStress" ;
+    uni:hasKeyword "afraid of exams",
+        "exam anxiety",
+        "exam fear",
+        "exam pressure",
+        "exam stress",
+        "exam tension",
+        "examination stress",
+        "nervous about exams",
+        "overwhelmed by exams",
+        "scared of exams",
+        "stress about exam",
+        "stress about exams",
+        "stressed about exam",
+        "stressed about exams",
+        "worried about exams" ;
+    uni:hasSearchTerm "exam preparation",
+        "revision strategies",
+        "stress management" ;
+    uni:recommendsResource uni:StressGuidance ;
+    uni:relatedTo uni:TimeManagement ;
+    uni:requiresReferral uni:UniversityCounsellingService .
+
+uni:FacultyAdvisingService a owl:NamedIndividual,
+        uni:ReferralService ;
+    rdfs:label "FacultyAdvisingService" ;
+    uni:applicableConcern uni:AcademicAdvising,
+        uni:AcademicDifficulty,
+        uni:FinancialDifficulty ;
+    uni:contactGuidance "Start with your Course Coordinator or Squadron Commander, then your HOD or Dean." ;
+    uni:description "Confidential consultation about a student's difficulties or grievances." ;
+    uni:eligibility "KDU day scholars." ;
+    uni:resourceTitle "Course Coordinator, HOD or Dean" ;
+    uni:source "Day Scholar Handbook (2021), paragraphs 89 to 91" .
 
 uni:GPACalculation a owl:NamedIndividual,
         uni:GradingConcern ;
@@ -242,8 +473,55 @@ uni:GPACalculation a owl:NamedIndividual,
     uni:relatedTo uni:DegreeClassification ;
     uni:supportedBy uni:AcademicRegulations .
 
-uni:GradingConcern a owl:Class ;
-    rdfs:subClassOf uni:AcademicConcern .
+uni:PolicyConcern a owl:Class ;
+    rdfs:subClassOf uni:UniversityConcern .
+
+uni:Ragging a owl:NamedIndividual,
+        uni:SafetyConcern ;
+    rdfs:label "Ragging" ;
+    uni:hasKeyword "bullying",
+        "ragging" ;
+    uni:requiresReferral uni:StudentSupportService ;
+    uni:supportedBy uni:RaggingPolicy .
+
+uni:StudentServicesGuide a owl:NamedIndividual,
+        uni:GuidanceDocument ;
+    rdfs:label "StudentServicesGuide" ;
+    uni:applicableConcern uni:EmotionalDistress,
+        uni:StudentCounselling,
+        uni:UniversityAdjustment ;
+    uni:description "Counselling, careers, medical and campus services." ;
+    uni:eligibility "KDU students. Services vary by campus." ;
+    uni:guidanceType "institutional" ;
+    uni:hasFileName "KDU_Student_Services.pdf" ;
+    uni:resourceTitle "KDU Student Services and Facilities" ;
+    uni:source "https://kdu.ac.lk/facilities-for-students/" .
+
+uni:TimeManagement a owl:NamedIndividual,
+        uni:StressConcern ;
+    rdfs:label "TimeManagement" ;
+    uni:hasKeyword "study schedule",
+        "study timetable",
+        "time management" ;
+    uni:hasSearchTerm "manageable chunks",
+        "revision schedule" ;
+    uni:recommendsResource uni:StressGuidance .
+
+uni:WellbeingConcern a owl:Class ;
+    rdfs:subClassOf uni:StudentConcern .
+
+uni:AcademicConcern a owl:Class ;
+    rdfs:subClassOf uni:StudentConcern .
+
+uni:DegreeClassification a owl:NamedIndividual,
+        uni:DegreeConcern ;
+    rdfs:label "DegreeClassification" ;
+    uni:hasKeyword "degree class",
+        "degree classification",
+        "second class" ;
+    uni:hasSearchTerm "award of classes",
+        "degree classification requirements" ;
+    uni:supportedBy uni:AcademicRegulations .
 
 uni:RepeatExamination a owl:NamedIndividual,
         uni:ExaminationConcern ;
@@ -269,52 +547,52 @@ uni:RepeatExamination a owl:NamedIndividual,
         uni:GradeRestriction ;
     uni:supportedBy uni:AcademicRegulations .
 
-uni:SafetyConcern a owl:Class ;
-    rdfs:subClassOf uni:SupportConcern .
-
-uni:StressConcern a owl:Class ;
-    rdfs:subClassOf uni:WellbeingConcern .
-
-uni:StudentSupportService a owl:NamedIndividual,
-        uni:SupportService ;
-    rdfs:label "StudentSupportService" .
-
-uni:SupportConcern a owl:Class ;
-    rdfs:subClassOf uni:StudentConcern .
-
-uni:UniversityConcern a owl:Class ;
-    rdfs:subClassOf uni:StudentConcern .
-
-uni:WellbeingConcern a owl:Class ;
-    rdfs:subClassOf uni:StudentConcern .
-
-uni:AcademicConcern a owl:Class ;
-    rdfs:subClassOf uni:StudentConcern .
-
-uni:AcademicRegulations a owl:NamedIndividual,
+uni:StressGuidance a owl:NamedIndividual,
         uni:GuidanceDocument ;
-    rdfs:label "AcademicRegulations" ;
-    uni:hasFileName "KDU_Degree_Regulations_2024.pdf.pdf" .
+    rdfs:label "StressGuidance" ;
+    uni:applicableConcern uni:AcademicDifficulty,
+        uni:EmotionalDistress,
+        uni:ExaminationStress,
+        uni:TimeManagement ;
+    uni:description "Revision, exam-day and stress advice." ;
+    uni:eligibility "General advice for any student. Not a KDU rule." ;
+    uni:guidanceType "general" ;
+    uni:hasFileName "Exam_Stress_Guidance_NHS.pdf" ;
+    uni:resourceTitle "Tips on preparing for exams" ;
+    uni:source "NHS (United Kingdom)" .
 
-uni:DegreeClassification a owl:NamedIndividual,
-        uni:DegreeConcern ;
-    rdfs:label "DegreeClassification" ;
-    uni:hasKeyword "degree class",
-        "degree classification",
-        "second class" ;
-    uni:hasSearchTerm "award of classes",
-        "degree classification requirements" ;
-    uni:supportedBy uni:AcademicRegulations .
+uni:UniversityCounsellingService a owl:NamedIndividual,
+        uni:ReferralService ;
+    rdfs:label "UniversityCounsellingService" ;
+    uni:applicableConcern uni:EmotionalDistress,
+        uni:ExaminationStress,
+        uni:StudentCounselling,
+        uni:UniversityAdjustment ;
+    uni:contactGuidance "Ask me “How do I contact a KDU counsellor?” for the listed contacts." ;
+    uni:description "Trained counsellors support students with study, relationship or adjustment difficulties." ;
+    uni:eligibility "KDU students." ;
+    uni:resourceTitle "University Counselling Service" ;
+    uni:source "https://kdu.ac.lk/facilities-for-students/" .
 
-uni:ExaminationConcern a owl:Class ;
-    rdfs:subClassOf uni:AcademicConcern .
+uni:ReferralService a owl:Class ;
+    rdfs:subClassOf uni:SupportService .
 
-uni:PolicyConcern a owl:Class ;
-    rdfs:subClassOf uni:UniversityConcern .
+uni:StudentCounselling a owl:NamedIndividual,
+        uni:CounsellingConcern ;
+    rdfs:label "StudentCounselling" ;
+    uni:hasKeyword "counseling",
+        "counselling",
+        "counsellor" ;
+    uni:hasSearchTerm "schedule a consultation",
+        "trained counsellors" ;
+    uni:recommendsResource uni:CounsellorDirectory ;
+    uni:requiresReferral uni:UniversityCounsellingService ;
+    uni:supportedBy uni:StudentServicesGuide .
 
-uni:SupportService a owl:Class .
+uni:SupportResource a owl:Class .
 
-uni:GuidanceDocument a owl:Class .
+uni:GuidanceDocument a owl:Class ;
+    rdfs:subClassOf uni:SupportResource .
 
 uni:StudentConcern a owl:Class .
 

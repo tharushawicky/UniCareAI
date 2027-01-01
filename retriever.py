@@ -25,7 +25,7 @@ collection = client.get_collection(
 )
 
 
-def retrieve_documents(query, top_k=TOP_K):
+def retrieve_documents(query, top_k=TOP_K, sources=None):
 
     if not query.strip():
         return []
@@ -47,6 +47,8 @@ def retrieve_documents(query, top_k=TOP_K):
     results = collection.query(
         query_embeddings=[query_embedding],
         n_results=min(top_k, total),
+        # Optional filter to files recommended by the ontology
+        where={"source": {"$in": list(sources)}} if sources else None,
         include=[
             "documents",
             "metadatas",
